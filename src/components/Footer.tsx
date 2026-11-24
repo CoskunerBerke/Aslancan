@@ -93,9 +93,50 @@ const Footer: React.FC<FooterProps> = ({ lang }) => {
           </div>
         </div>
 
-        {/* Architectural SEO Product & Quality Index */}
-        <div className="py-5 border-b border-white/10 text-[11px] sm:text-xs text-zinc-400 leading-relaxed">
-          {SEO_KEYWORDS_LINE[lang]}
+        {/* Architectural SEO Product & Quality Index + Crawlable Subpage Links */}
+        <div className="py-5 border-b border-white/10 text-[11px] sm:text-xs text-zinc-400 leading-relaxed space-y-3">
+          <p>{SEO_KEYWORDS_LINE[lang]}</p>
+          <nav
+            aria-label="Denizli Toptan Tekstil Ürün Sayfaları"
+            className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-zinc-300 font-medium"
+          >
+            <a
+              href="/denizli-toptan-havlu.html"
+              className="hover:text-[#D4AF7A] transition-colors underline decoration-[#D4AF7A]/40 underline-offset-4"
+            >
+              01. Denizli Toptan Havlu & Otel Havlusu (1. 2. 3. Kalite)
+            </a>
+            <a
+              href="/denizli-toptan-bornoz.html"
+              className="hover:text-[#D4AF7A] transition-colors underline decoration-[#D4AF7A]/40 underline-offset-4"
+            >
+              02. Denizli Toptan Bornoz (Yetişkin & Çocuk)
+            </a>
+            <a
+              href="/denizli-nevresim-takimi-carsaf.html"
+              className="hover:text-[#D4AF7A] transition-colors underline decoration-[#D4AF7A]/40 underline-offset-4"
+            >
+              03. Toptan Nevresim Takımı & Lastikli Çarşaf
+            </a>
+            <a
+              href="/denizli-banyo-paspasi-sivi-gecirmez-alez.html"
+              className="hover:text-[#D4AF7A] transition-colors underline decoration-[#D4AF7A]/40 underline-offset-4"
+            >
+              04. Ayak İzli Banyo Paspası & Sıvı Geçirmez Alez
+            </a>
+            <a
+              href="/denizli-kiloluk-stok-havlu.html"
+              className="hover:text-[#D4AF7A] transition-colors underline decoration-[#D4AF7A]/40 underline-offset-4"
+            >
+              05. İhracat Fazlası Kiloluk Stok Havlu
+            </a>
+            <a
+              href="/denizli-ev-tekstili-masa-ortusu.html"
+              className="hover:text-[#D4AF7A] transition-colors underline decoration-[#D4AF7A]/40 underline-offset-4"
+            >
+              06. Ev Tekstili & Masa Örtüsü
+            </a>
+          </nav>
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">

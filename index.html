@@ -14,6 +14,10 @@
     />
     <meta name="author" content="Aslancan Tekstil Denizli - Yusuf Aslancan" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="geo.region" content="TR-20" />
+    <meta name="geo.placename" content="Merkezefendi, Denizli" />
+    <meta name="geo.position" content="37.7885;29.0812" />
+    <meta name="ICBM" content="37.7885, 29.0812" />
     <meta name="theme-color" content="#0F0F0E" />
     <link rel="canonical" href="https://aslancantekstil.com/" />
 
@@ -67,7 +71,7 @@
       rel="stylesheet"
     />
 
-    <!-- Structured Data (Schema.org WholesaleStore, OfferCatalog, FAQPage & SiteNavigationElement) -->
+    <!-- Structured Data (Schema.org WholesaleStore + GeoCoordinates, OfferCatalog, FAQPage & Physical Subpages) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -76,6 +80,7 @@
             "@type": "WholesaleStore",
             "@id": "https://aslancantekstil.com/#organization",
             "name": "Aslancan Tekstil Denizli",
+            "alternateName": "Aslancan Tekstil Toptan & Perakende Havlu Bornoz Nevresim Alez Denizli",
             "founder": {
               "@type": "Person",
               "name": "Yusuf Aslancan"
@@ -84,6 +89,12 @@
             "telephone": "+90-535-823-58-85",
             "email": "yaslancan027@gmail.com",
             "url": "https://aslancantekstil.com/",
+            "hasMap": "https://maps.google.com/?q=Akçeşme+Mah.+2612+Sokak+No:28/2+Merkezefendi+Denizli",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 37.7885,
+              "longitude": 29.0812
+            },
             "image": [
               "https://aslancantekstil.com/images/textile-poster.jpg",
               "https://aslancantekstil.com/images/otel-havlu.jpg",
@@ -121,7 +132,7 @@
                 "closes": "18:00"
               }
             ],
-            "areaServed": ["TR", "BG", "DE", "EU"],
+            "areaServed": ["Denizli", "Merkezefendi", "Pamukkale", "TR", "BG", "DE", "EU"],
             "priceRange": "₺₺",
             "hasOfferCatalog": {
               "@type": "OfferCatalog",
@@ -129,27 +140,33 @@
               "itemListElement": [
                 {
                   "@type": "OfferCatalog",
-                  "name": "Havlu & Otel Havlusu Grubu (1. Kalite, 2. Kalite, 3. Kalite — 50x90, 70x140, 90x150, 30x50)"
+                  "name": "Havlu & Otel Havlusu Grubu (1. Kalite, 2. Kalite, 3. Kalite — 50x90, 70x140, 90x150, 30x50)",
+                  "url": "https://aslancantekstil.com/denizli-toptan-havlu.html"
                 },
                 {
                   "@type": "OfferCatalog",
-                  "name": "Bornoz Grubu (1. Kalite, 2. Kalite, 3. Kalite — Yetişkin Büyük Bornoz S-XXL & Çocuk Bornozu)"
+                  "name": "Bornoz Grubu (1. Kalite, 2. Kalite, 3. Kalite — Yetişkin Büyük Bornoz S-XXL & Çocuk Bornozu)",
+                  "url": "https://aslancantekstil.com/denizli-toptan-bornoz.html"
                 },
                 {
                   "@type": "OfferCatalog",
-                  "name": "Nevresim Takımları & Lastikli / Düz Çarşaf Grubu (Çizgili Saten & Pamuk Ranforce)"
+                  "name": "Nevresim Takımları & Lastikli / Düz Çarşaf Grubu (Çizgili Saten & Pamuk Ranforce)",
+                  "url": "https://aslancantekstil.com/denizli-nevresim-takimi-carsaf.html"
                 },
                 {
                   "@type": "OfferCatalog",
-                  "name": "Ayak İzli Banyo Paspası (50x70) & Sıvı Geçirmez Yatak Koruyucu Alez"
+                  "name": "Ayak İzli Banyo Paspası (50x70) & Sıvı Geçirmez Yatak Koruyucu Alez",
+                  "url": "https://aslancantekstil.com/denizli-banyo-paspasi-sivi-gecirmez-alez.html"
                 },
                 {
                   "@type": "OfferCatalog",
-                  "name": "Ev Tekstili, Çeyizlik Nevresim, Kapitoneli Alez & Leke Tutmaz Masa Örtüsü"
+                  "name": "1. 2. 3. Kalite & İhracat Fazlası Kiloluk Stok Havlular",
+                  "url": "https://aslancantekstil.com/denizli-kiloluk-stok-havlu.html"
                 },
                 {
                   "@type": "OfferCatalog",
-                  "name": "1. 2. 3. Kalite & İhracat Fazlası Kiloluk Stok Havlular"
+                  "name": "Ev Tekstili, Çeyizlik Nevresim, Kapitoneli Alez & Leke Tutmaz Masa Örtüsü",
+                  "url": "https://aslancantekstil.com/denizli-ev-tekstili-masa-ortusu.html"
                 }
               ]
             }
@@ -159,10 +176,10 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "1. kalite, 2. kalite ve 3. kalite havlu ile bornoz satışınız var mı?",
+                "name": "Denizli'de 1. kalite, 2. kalite ve 3. kalite toptan havlu ve bornoz satışınız var mı?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Evet. Aslancan Tekstil Denizli merkez depomuzda hem 1. sınıf kusursuz dokuma havlu ve bornozlar hem de ekonomik fiyat avantajı arayan mağaza, toptancı ve işletmeler için 2. kalite, 3. kalite ve ihracat fazlası kiloluk stok havlu ve bornoz grupları sürekli mevcuttur."
+                  "text": "Evet. Aslancan Tekstil Denizli Merkezefendi Akçeşme merkez depomuzda hem 1. sınıf kusursuz dokuma havlu ve bornozlar hem de ekonomik fiyat avantajı arayan mağaza, toptancı ve işletmeler için 2. kalite, 3. kalite ve ihracat fazlası kiloluk stok havlu ve bornoz grupları sürekli mevcuttur."
                 }
               },
               {
@@ -197,32 +214,38 @@
               {
                 "@type": "SiteNavigationElement",
                 "position": 1,
-                "name": "Hakkımızda",
-                "url": "https://aslancantekstil.com/#kurumsal"
+                "name": "Denizli Toptan Havlu & Otel Havlusu (1. 2. 3. Kalite)",
+                "url": "https://aslancantekstil.com/denizli-toptan-havlu.html"
               },
               {
                 "@type": "SiteNavigationElement",
                 "position": 2,
-                "name": "Ürünler",
-                "url": "https://aslancantekstil.com/#urunler"
+                "name": "Denizli Toptan Bornoz (Yetişkin & Çocuk 1. 2. 3. Kalite)",
+                "url": "https://aslancantekstil.com/denizli-toptan-bornoz.html"
               },
               {
                 "@type": "SiteNavigationElement",
                 "position": 3,
-                "name": "Yorumlar",
-                "url": "https://aslancantekstil.com/#yorumlar"
+                "name": "Denizli Toptan Nevresim Takımı & Lastikli Çarşaf",
+                "url": "https://aslancantekstil.com/denizli-nevresim-takimi-carsaf.html"
               },
               {
                 "@type": "SiteNavigationElement",
                 "position": 4,
-                "name": "Galeri",
-                "url": "https://aslancantekstil.com/#galeri"
+                "name": "Denizli Toptan Banyo Paspası & Sıvı Geçirmez Alez",
+                "url": "https://aslancantekstil.com/denizli-banyo-paspasi-sivi-gecirmez-alez.html"
               },
               {
                 "@type": "SiteNavigationElement",
                 "position": 5,
-                "name": "İletişim",
-                "url": "https://aslancantekstil.com/#iletisim"
+                "name": "Denizli Kiloluk Stok Havlu & İhracat Fazlası Havlu",
+                "url": "https://aslancantekstil.com/denizli-kiloluk-stok-havlu.html"
+              },
+              {
+                "@type": "SiteNavigationElement",
+                "position": 6,
+                "name": "Denizli Toptan Ev Tekstili & Masa Örtüsü",
+                "url": "https://aslancantekstil.com/denizli-ev-tekstili-masa-ortusu.html"
               }
             ]
           }
@@ -231,7 +254,26 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Static SEO Pre-render Content for Instant Search Engine Crawling -->
+      <header>
+        <h1>Aslancan Tekstil Denizli — 1. 2. 3. Kalite Toptan ve Perakende Havlu, Bornoz, Nevresim Takımı, Banyo Paspası, Sıvı Geçirmez Alez ve Kiloluk Stok Havlu</h1>
+        <p>Denizli Merkezefendi Akçeşme Mah. 2612 Sokak No: 28/2 adresinde hizmet veren Aslancan Tekstil (Yusuf Aslancan); havlu satan mağazalara, bornoz satan işletmelere, büyük ve küçük ölçekli tüm işletmelere, öğrenci yurtlarına, spa/hamam tesislerine ve otellere 81 ilde teslimat sağlar. İletişim: 0535 823 58 85.</p>
+      </header>
+      <main>
+        <section>
+          <h2>Denizli Toptan &amp; Perakende Tekstil Ürün Gruplarımız (1. Kalite, 2. Kalite, 3. Kalite)</h2>
+          <ul>
+            <li><a href="/denizli-toptan-havlu.html"><strong>Denizli Toptan Havlu ve Otel Havlusu (1. 2. 3. Kalite):</strong></a> 30x50 el havlusu, 50x90 el ve yüz havlusu, 70x140 banyo havlusu, 90x150 battal boy hamam ve spa havlusu, çift dikişli optik beyaz otel havlusu.</li>
+            <li><a href="/denizli-toptan-bornoz.html"><strong>Denizli Toptan Bornoz Grubu (Yetişkin &amp; Çocuk 1. 2. 3. Kalite):</strong></a> S, M, L, XL, XXL yetişkin büyük beden şal yaka, kimono ve kapüşonlu bornozlar ile 2-14 yaş çocuk bornozu çeşitleri.</li>
+            <li><a href="/denizli-nevresim-takimi-carsaf.html"><strong>Denizli Toptan Nevresim Takımı &amp; Lastikli Çarşaf:</strong></a> Tek ve çift kişilik çizgili saten nevresim takımı, pamuk ranforce nevresim takımı, lastikli (fitted) çarşaf, düz çarşaf ve 50x70 yastık kılıfı.</li>
+            <li><a href="/denizli-banyo-paspasi-sivi-gecirmez-alez.html"><strong>Ayak İzli Banyo Paspası &amp; Sıvı Geçirmez Yatak Alezi:</strong></a> 50x70 cm yüksek gramajlı ayak izli ve Greek bordürlü pamuk banyo paspası, membranlı ve kapitoneli sıvı geçirmez yatak koruyucu alez (90x200, 100x200, 160x200, 180x200).</li>
+            <li><a href="/denizli-kiloluk-stok-havlu.html"><strong>Denizli Kiloluk Stok Havlu &amp; İhracat Fazlası Havlu:</strong></a> Mağaza, toptancı ve pazar esnafı için 1. kalite, 2. kalite, 3. kalite ve ihracat fazlası kiloluk renkli, jakarlı ve beyaz stok havlular.</li>
+            <li><a href="/denizli-ev-tekstili-masa-ortusu.html"><strong>Denizli Toptan Ev Tekstili &amp; Leke Tutmaz Masa Örtüsü:</strong></a> Çeyizlik havlu ve bornoz setleri, kapitoneli yastık koruyucular ve kurumsal masa örtüsü çeşitleri.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
