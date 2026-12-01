@@ -104,37 +104,43 @@ const Footer: React.FC<FooterProps> = ({ lang }) => {
               href="/denizli-toptan-havlu.html"
               className="hover:text-[#D4AF7A] transition-colors underline decoration-[#D4AF7A]/40 underline-offset-4"
             >
-              01. Denizli Toptan Havlu & Otel Havlusu (1. 2. 3. Kalite)
+              01. Denizli Toptan Havlu (1. 2. 3. Kalite)
+            </a>
+            <a
+              href="/denizli-otel-havlusu.html"
+              className="hover:text-[#D4AF7A] transition-colors underline decoration-[#D4AF7A]/40 underline-offset-4"
+            >
+              02. Denizli Otel Havlusu (20/2 Ring)
             </a>
             <a
               href="/denizli-toptan-bornoz.html"
               className="hover:text-[#D4AF7A] transition-colors underline decoration-[#D4AF7A]/40 underline-offset-4"
             >
-              02. Denizli Toptan Bornoz (Yetişkin & Çocuk)
+              03. Denizli Toptan Bornoz (Yetişkin & Çocuk)
             </a>
             <a
               href="/denizli-nevresim-takimi-carsaf.html"
               className="hover:text-[#D4AF7A] transition-colors underline decoration-[#D4AF7A]/40 underline-offset-4"
             >
-              03. Toptan Nevresim Takımı & Lastikli Çarşaf
+              04. Toptan Nevresim Takımı & Lastikli Çarşaf
             </a>
             <a
               href="/denizli-banyo-paspasi-sivi-gecirmez-alez.html"
               className="hover:text-[#D4AF7A] transition-colors underline decoration-[#D4AF7A]/40 underline-offset-4"
             >
-              04. Ayak İzli Banyo Paspası & Sıvı Geçirmez Alez
+              05. Ayak İzli Banyo Paspası & Sıvı Geçirmez Alez
             </a>
             <a
               href="/denizli-kiloluk-stok-havlu.html"
               className="hover:text-[#D4AF7A] transition-colors underline decoration-[#D4AF7A]/40 underline-offset-4"
             >
-              05. İhracat Fazlası Kiloluk Stok Havlu
+              06. İhracat Fazlası Kiloluk Stok Havlu
             </a>
             <a
               href="/denizli-ev-tekstili-masa-ortusu.html"
               className="hover:text-[#D4AF7A] transition-colors underline decoration-[#D4AF7A]/40 underline-offset-4"
             >
-              06. Ev Tekstili & Masa Örtüsü
+              07. Ev Tekstili & Masa Örtüsü
             </a>
           </nav>
         </div>

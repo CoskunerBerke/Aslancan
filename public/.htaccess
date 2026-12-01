@@ -22,10 +22,12 @@ Options -Indexes
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' data: blob:; frame-src https://maps.google.com https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me;"
 </IfModule>
 
-# SPA Routing
+# Canonicalize www to non-www (301 Permanent Redirect - safe behind LiteSpeed reverse proxy) + SPA Routing
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  RewriteCond %{HTTP_HOST} ^www\.aslancantekstil\.com$ [NC]
+  RewriteRule ^(.*)$ https://aslancantekstil.com/$1 [R=301,L]
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

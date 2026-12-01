@@ -375,13 +375,28 @@ const Services: React.FC<ServicesProps> = ({ lang, onSelectProductForContact }) 
               className="bg-white border border-zinc-200 hover:border-[#C5A47E] rounded-lg p-5 transition-all group"
             >
               <span className="block text-[11px] font-bold tracking-widest text-[#9A743E] mb-1">
-                01 • HAVLU & OTEL HAVLUSU
+                01 • HAVLU GRUBU
               </span>
               <h4 className="font-bold text-zinc-900 text-sm sm:text-base mb-1.5 group-hover:text-[#9A743E] transition-colors">
                 Denizli Toptan Havlu (50x90, 70x140, 90x150)
               </h4>
               <p className="text-xs text-zinc-600 leading-relaxed">
-                Mağaza, toptancı, yurt ve oteller için 1. kalite, 2. kalite ve 3. kalite %100 pamuk el/yüz, banyo, battal ve çift dikişli otel havlusu teknik tablosu.
+                Mağaza, toptancı ve işletmeler için 1. kalite, 2. kalite ve 3. kalite %100 pamuk el/yüz, banyo ve battal havlu teknik tablosu.
+              </p>
+            </a>
+
+            <a
+              href="/denizli-otel-havlusu.html"
+              className="bg-white border border-zinc-200 hover:border-[#C5A47E] rounded-lg p-5 transition-all group"
+            >
+              <span className="block text-[11px] font-bold tracking-widest text-[#9A743E] mb-1">
+                02 • DENİZLİ OTEL HAVLUSU
+              </span>
+              <h4 className="font-bold text-zinc-900 text-sm sm:text-base mb-1.5 group-hover:text-[#9A743E] transition-colors">
+                Denizli Otel Havlusu (20/2 Ring & 16/1 Çift Dikişli)
+              </h4>
+              <p className="text-xs text-zinc-600 leading-relaxed">
+                Endüstriyel yıkamaya ve ağartıcıya dayanıklı 450-600 GSM 1. 2. 3. kalite optik beyaz otel havlusu ve 50x70 ayak havlusu rehberi.
               </p>
             </a>
 
@@ -390,7 +405,7 @@ const Services: React.FC<ServicesProps> = ({ lang, onSelectProductForContact }) 
               className="bg-white border border-zinc-200 hover:border-[#C5A47E] rounded-lg p-5 transition-all group"
             >
               <span className="block text-[11px] font-bold tracking-widest text-[#9A743E] mb-1">
-                02 • YETİŞKİN & ÇOCUK BORNOZ
+                03 • YETİŞKİN & ÇOCUK BORNOZ
               </span>
               <h4 className="font-bold text-zinc-900 text-sm sm:text-base mb-1.5 group-hover:text-[#9A743E] transition-colors">
                 Denizli Toptan Bornoz (S-XXL & 2-14 Yaş)
@@ -405,7 +420,7 @@ const Services: React.FC<ServicesProps> = ({ lang, onSelectProductForContact }) 
               className="bg-white border border-zinc-200 hover:border-[#C5A47E] rounded-lg p-5 transition-all group"
             >
               <span className="block text-[11px] font-bold tracking-widest text-[#9A743E] mb-1">
-                03 • NEVRESİM TAKIMI & ÇARŞAF
+                04 • NEVRESİM TAKIMI & ÇARŞAF
               </span>
               <h4 className="font-bold text-zinc-900 text-sm sm:text-base mb-1.5 group-hover:text-[#9A743E] transition-colors">
                 Toptan Nevresim Takımı & Lastikli Çarşaf
@@ -420,7 +435,7 @@ const Services: React.FC<ServicesProps> = ({ lang, onSelectProductForContact }) 
               className="bg-white border border-zinc-200 hover:border-[#C5A47E] rounded-lg p-5 transition-all group"
             >
               <span className="block text-[11px] font-bold tracking-widest text-[#9A743E] mb-1">
-                04 • BANYO PASPASI & ALEZ
+                05 • BANYO PASPASI & ALEZ
               </span>
               <h4 className="font-bold text-zinc-900 text-sm sm:text-base mb-1.5 group-hover:text-[#9A743E] transition-colors">
                 50x70 Ayak İzli Paspas & Sıvı Geçirmez Alez
@@ -435,7 +450,7 @@ const Services: React.FC<ServicesProps> = ({ lang, onSelectProductForContact }) 
               className="bg-white border border-zinc-200 hover:border-[#C5A47E] rounded-lg p-5 transition-all group"
             >
               <span className="block text-[11px] font-bold tracking-widest text-[#9A743E] mb-1">
-                05 • KİLOLUK STOK HAVLU
+                06 • KİLOLUK STOK HAVLU
               </span>
               <h4 className="font-bold text-zinc-900 text-sm sm:text-base mb-1.5 group-hover:text-[#9A743E] transition-colors">
                 İhracat Fazlası & 1. 2. 3. Kalite Kiloluk Havlu
@@ -450,7 +465,7 @@ const Services: React.FC<ServicesProps> = ({ lang, onSelectProductForContact }) 
               className="bg-white border border-zinc-200 hover:border-[#C5A47E] rounded-lg p-5 transition-all group"
             >
               <span className="block text-[11px] font-bold tracking-widest text-[#9A743E] mb-1">
-                06 • EV TEKSTİLİ & MASA ÖRTÜSÜ
+                07 • EV TEKSTİLİ & MASA ÖRTÜSÜ
               </span>
               <h4 className="font-bold text-zinc-900 text-sm sm:text-base mb-1.5 group-hover:text-[#9A743E] transition-colors">
                 Ev Tekstili, Çeyizlik Setler & Masa Örtüsü
