@@ -103,6 +103,36 @@ const FAQ_ITEMS: { num: string; q: LocalizedText; a: LocalizedText }[] = [
       bg: 'Да. От централния ни склад в Денизли (Меркезефенди / кв. Акчешме, ул. 2612 № 28/2) изпращаме ежедневно до всички 81 области чрез спедиторски и карго фирми.',
     },
   },
+  {
+    num: '05',
+    q: {
+      tr: 'Denizli’de toptan havlu ve bornoz nereden alınır?',
+      en: 'Where can I buy wholesale towels and bathrobes in Denizli?',
+      de: 'Wo kann man in Denizli Handtücher und Bademäntel im Großhandel kaufen?',
+      bg: 'Откъде мога да закупя кърпи и халати на едро в Денизли?',
+    },
+    a: {
+      tr: 'Denizli Merkezefendi Akçeşme Mah. 2612 Sokak No: 28/2 adresindeki Aslancan Tekstil merkez deposundan aracı komisyonu olmadan 1. kalite, 2. kalite ve 3. kalite toptan ve perakende havlu, otel havlusu, bornoz, nevresim takımı, banyo paspası ve sıvı geçirmez alez alınabilir. İletişim: 0535 823 58 85.',
+      en: 'You can purchase 1st, 2nd, and 3rd quality wholesale and retail towels, hotel towels, bathrobes, duvet cover sets, bath mats, and waterproof protectors directly without middlemen at Aslancan Textile Denizli (Akcesme Mah. 2612 St. No: 28/2, Tel: +90 535 823 58 85).',
+      de: 'Bei Aslancan Textil in Denizli (Akcesme Mah. 2612 Str. Nr. 28/2, Tel: +90 535 823 58 85) erhalten Sie Handtücher, Hotelhandtücher, Bademäntel, Bettwäsche und Matratzenschoner in 1., 2. und 3. Qualität direkt ab Lager.',
+      bg: 'В централния склад на Асланджан Текстил в Денизли (кв. Акчешме, ул. 2612 № 28/2, тел: +90 535 823 58 85) можете да закупите директно кърпи, халати, спално бельо и протектори в 1-во, 2-ро и 3-то качество.',
+    },
+  },
+  {
+    num: '06',
+    q: {
+      tr: 'Otel havlusunda 20/2 çift kat ring iplik ile 16/1 iplik arasındaki fark nedir?',
+      en: 'What is the difference between 20/2 double-ply ring yarn and 16/1 yarn in hotel towels?',
+      de: 'Was ist der Unterschied zwischen 20/2 Ringzwirn und 16/1 Garn bei Hotelhandtüchern?',
+      bg: 'Каква е разликата между прежда 20/2 двоен ринг и 16/1 при хотелските кърпи?',
+    },
+    a: {
+      tr: '20/2 çift kat ring iplik iki bükümlü yapısıyla yüksek ısılı (60–90 derece) endüstriyel yıkamalara, sıkmaya ve ağartıcıya karşı maksimum dayanım sağlar. 16/1 tek kat pamuk iplik ise daha hafif, hızlı kuruyan ve ekonomik maliyetli bir otel, apart ve yurt alternatifidir.',
+      en: '20/2 double-ply ring yarn uses two twisted plies for maximum durability under high-temperature (60–90°C) industrial laundering and bleaching. 16/1 single-ply cotton yarn is a lighter, faster-drying, and more economical option for apartments, dorms, and budget properties.',
+      de: '20/2 Ringzwirn besteht aus zwei verzwirnten Fäden und bietet maximale Haltbarkeit bei industriellen Kochwäschen (60–90°C). 16/1 Einfädiges Baumwollgarn ist leichter, trocknet schneller und ist besonders wirtschaftlich.',
+      bg: 'Двойно пресуканата ринг прежда 20/2 осигурява максимална здравина при високотемпературно промишлено пране (60–90°C), докато 16/1 е по-лека, по-бързосъхнеща и икономична алтернатива.',
+    },
+  },
 ];
 
 const TEXTS: Record<string, LocalizedText> = {
