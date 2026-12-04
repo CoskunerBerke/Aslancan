@@ -78,6 +78,47 @@ const MODAL_CTA: LocalizedText = {
   bg: 'Поискайте ценова оферта',
 };
 
+const PRODUCT_GUIDE_URLS: Record<string, { href: string; label: string; extraHref?: string; extraLabel?: string }> = {
+  'havlu-grubu': {
+    href: '/denizli-toptan-havlu.html',
+    label: 'Havlu Ebat & Fiyat Rehberi',
+    extraHref: '/denizli-otel-havlusu.html',
+    extraLabel: 'Otel Havlusu Rehberi',
+  },
+  'bornoz-grubu': {
+    href: '/denizli-toptan-bornoz.html',
+    label: 'Bornoz Beden & Fiyat Rehberi',
+  },
+  'nevresim-takimlari-grubu': {
+    href: '/denizli-nevresim-takimi-carsaf.html',
+    label: 'Nevresim Ölçü & Fiyat Rehberi',
+  },
+  'paspas-ve-sivi-gecirmez-alez': {
+    href: '/denizli-banyo-paspasi-sivi-gecirmez-alez.html',
+    label: 'Paspas & Alez Fiyat Rehberi',
+  },
+  'ev-tekstili-grubu': {
+    href: '/denizli-ev-tekstili-masa-ortusu.html',
+    label: 'Ev Tekstili & Masa Örtüsü Rehberi',
+  },
+  'stok-kiloluk-havlular': {
+    href: '/denizli-kiloluk-stok-havlu.html',
+    label: 'Kiloluk Stok Havlu Fiyat Rehberi',
+  },
+  'stok-kiloluk-havlu-paketli': {
+    href: '/denizli-kiloluk-stok-havlu.html',
+    label: 'Kiloluk Stok Havlu Fiyat Rehberi',
+  },
+  'stok-kiloluk-havlu-kabartmali': {
+    href: '/denizli-kiloluk-stok-havlu.html',
+    label: 'Kiloluk Stok Havlu Fiyat Rehberi',
+  },
+  'stok-kiloluk-havlu-bordurlu': {
+    href: '/denizli-kiloluk-stok-havlu.html',
+    label: 'Kiloluk Stok Havlu Fiyat Rehberi',
+  },
+};
+
 const Services: React.FC<ServicesProps> = ({ lang, onSelectProductForContact }) => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [selectedSubIdx, setSelectedSubIdx] = useState<Record<string, number>>({});
@@ -341,8 +382,8 @@ const Services: React.FC<ServicesProps> = ({ lang, onSelectProductForContact }) 
                   </div>
                 </div>
 
-                {/* Card Footer: Direct Redirect to "Bize Ulaşın" (#iletisim) */}
-                <div className="px-6 pb-6 pt-2">
+                {/* Card Footer: Direct Redirect to "Bize Ulaşın" (#iletisim) + Dedicated Technical Guide Link */}
+                <div className="px-6 pb-6 pt-2 space-y-2.5">
                   <button
                     type="button"
                     onClick={() => handleRequestProduct(product)}
@@ -352,6 +393,27 @@ const Services: React.FC<ServicesProps> = ({ lang, onSelectProductForContact }) 
                     <span>{CARD_CTA[lang]}</span>
                     <ArrowRight className="w-4 h-4 shrink-0" />
                   </button>
+
+                  {PRODUCT_GUIDE_URLS[product.id] && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+                      <a
+                        href={PRODUCT_GUIDE_URLS[product.id].href}
+                        className="font-semibold text-zinc-700 hover:text-[#9A743E] transition-colors inline-flex items-center gap-1 underline decoration-zinc-300 hover:decoration-[#9A743E] underline-offset-4"
+                      >
+                        <span>{PRODUCT_GUIDE_URLS[product.id].label}</span>
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                      </a>
+                      {PRODUCT_GUIDE_URLS[product.id].extraHref && (
+                        <a
+                          href={PRODUCT_GUIDE_URLS[product.id].extraHref}
+                          className="font-semibold text-[#9A743E] hover:text-zinc-950 transition-colors inline-flex items-center gap-1 underline decoration-[#C5A47E]/60 underline-offset-4"
+                        >
+                          <span>{PRODUCT_GUIDE_URLS[product.id].extraLabel}</span>
+                          <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             );

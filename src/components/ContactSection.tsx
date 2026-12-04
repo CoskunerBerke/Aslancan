@@ -266,11 +266,18 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
   const [fullName, setFullName] = useState('');
   const [userPhone, setUserPhone] = useState('');
   const [userCity, setUserCity] = useState('');
+  const [qualityGrade, setQualityGrade] = useState('1. Kalite (Vitrin & Otel)');
   const [requestedProduct, setRequestedProduct] = useState('');
   const [sentNotice, setSentNotice] = useState(false);
   const [openFaq, setOpenFaq] = useState<number>(0);
 
   const quickProducts = QUICK_PRODUCTS_BY_LANG[lang];
+  const qualityOptions = [
+    '1. Kalite (Vitrin & Otel)',
+    '2. Kalite (Ekonomik)',
+    '3. Kalite / Kiloluk Stok',
+    '1. 2. 3. Kalite Karışık Teklif',
+  ];
 
   useEffect(() => {
     if (selectedProduct) {
@@ -285,11 +292,12 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
     const cleanProduct = sanitizeInput(requestedProduct);
 
     return [
-      `Merhaba Aslancan Tekstil, web sitenizden yeni bir ürün / iletişim talebi var:`,
+      `Merhaba Aslancan Tekstil, web sitenizden yeni bir ürün / fiyat talebi var:`,
       ``,
-      `• İsim Soyisim: ${cleanName}`,
+      `• İsim Soyisim / Firma: ${cleanName}`,
       `• Telefon Numarası: ${cleanPhone}`,
       `• Bulunduğu Şehir: ${cleanCity}`,
+      `• Tercih Edilen Kalite: ${qualityGrade}`,
       `• İstediği Ürün / Detay: ${cleanProduct}`,
     ].join('\n');
   };
@@ -312,12 +320,9 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
       return;
     }
     const message = buildDirectMessage();
+    const subject = `Aslancan Tekstil Teklif Talebi — ${sanitizeInput(fullName)} (${sanitizeInput(userCity)})`;
     setSentNotice(true);
-    window.open(
-      `https://wa.me/905358235885?text=${encodeURIComponent(message)}`,
-      '_blank',
-      'noopener,noreferrer'
-    );
+    window.location.href = `mailto:yaslancan027@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
   };
 
   return (
@@ -486,6 +491,32 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
                   placeholder={TEXTS.field3Placeholder[lang]}
                   className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-300 text-zinc-900 text-base sm:text-sm focus:outline-none focus:border-zinc-950"
                 />
+              </div>
+
+              {/* Kalite Sınıfı Seçici */}
+              <div>
+                <span className="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5">
+                  Tercih Edilen Kalite Sınıfı
+                </span>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {qualityOptions.map((grade) => {
+                    const active = qualityGrade === grade;
+                    return (
+                      <button
+                        key={grade}
+                        type="button"
+                        onClick={() => setQualityGrade(grade)}
+                        className={`px-2.5 py-2 rounded-lg border text-[11px] sm:text-xs font-semibold transition-all text-center ${
+                          active
+                            ? 'bg-zinc-950 text-[#E5C99B] border-[#C5A47E] shadow-sm'
+                            : 'bg-[#FAF8F5] text-zinc-700 border-zinc-300 hover:border-[#C5A47E]'
+                        }`}
+                      >
+                        {grade}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               {/* 4. Hangi Ürünü / Ne İstediği */}

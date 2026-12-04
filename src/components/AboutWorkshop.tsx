@@ -338,6 +338,114 @@ const AboutWorkshop: React.FC<AboutWorkshopProps> = ({ lang }) => {
           ))}
         </div>
 
+        {/* 01 - 03 Architectural Quality Grade Comparison Guide (1. 2. 3. Kalite) */}
+        {lang === 'tr' && (
+          <div className="mt-14 pt-12 border-t border-zinc-200">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+              <div>
+                <div className="flex items-center gap-3 mb-2.5">
+                  <span className="w-8 h-[1.5px] bg-[#9A743E] shrink-0" />
+                  <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#9A743E]">
+                    KALİTE SINIFLANDIRMA REHBERİ • HER BÜTÇEYE DOĞRU ÜRÜN
+                  </p>
+                </div>
+                <h3 className="font-luxury text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
+                  1. Kalite, 2. Kalite ve 3. Kalite Arasındaki Farklar
+                </h3>
+              </div>
+              <a
+                href="#iletisim"
+                className="text-xs sm:text-sm font-bold text-[#9A743E] hover:text-zinc-950 transition-colors underline underline-offset-4 whitespace-nowrap shrink-0"
+              >
+                Güncel 1. 2. 3. Kalite Fiyat Listesi İsteyin →
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="rounded-xl bg-zinc-950 text-white border border-[#C5A47E]/50 p-6 sm:p-7 flex flex-col justify-between shadow-[0_20px_50px_-15px_rgba(0,0,0,0.28)]">
+                <div>
+                  <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+                    <span className="text-xs font-bold tracking-[0.2em] text-[#D4AF7A] uppercase">
+                      01 • 1. KALİTE (A SINIFI)
+                    </span>
+                    <span className="text-[11px] font-semibold text-[#E5C99B]">Vitrin &amp; Otel</span>
+                  </div>
+                  <h4 className="font-luxury text-xl font-bold text-white mb-2.5">
+                    Kusursuz Dokuma &amp; Tam Gramaj
+                  </h4>
+                  <p className="text-sm text-zinc-300 leading-relaxed mb-5">
+                    Mağaza vitrinleri, çeyiz paketleri, butik ve 4–5 yıldızlı oteller ile yüksek standartlı kurumsal işletmeler için sıfır hata, tam gramaj ve çift dikişli üretim.
+                  </p>
+                </div>
+                <dl className="space-y-2 pt-4 border-t border-white/10 text-xs">
+                  <div className="flex justify-between gap-2">
+                    <dt className="text-zinc-400">İplik &amp; Dokuma:</dt>
+                    <dd className="font-semibold text-white text-right">%100 Pamuk 20/2 &amp; 16/1 Ring</dd>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <dt className="text-zinc-400">Önerilen Kullanım:</dt>
+                    <dd className="font-semibold text-[#E5C99B] text-right">Mağaza, Çeyiz, Otel, Spa</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div className="rounded-xl bg-white border border-zinc-200 hover:border-[#C5A47E] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300">
+                <div>
+                  <div className="flex items-center justify-between pb-4 mb-4 border-b border-zinc-200">
+                    <span className="text-xs font-bold tracking-[0.2em] text-[#9A743E] uppercase">
+                      02 • 2. KALİTE (EKONOMİK)
+                    </span>
+                    <span className="text-[11px] font-semibold text-zinc-500">Yüksek Kâr Marjı</span>
+                  </div>
+                  <h4 className="font-luxury text-xl font-bold text-zinc-900 mb-2.5">
+                    Yüksek Emicilik &amp; Uygun Maliyet
+                  </h4>
+                  <p className="text-sm text-zinc-600 leading-relaxed mb-5">
+                    Üretimde milimetrik bordür veya ton farkıyla ayrılmış, su emiciliği ve pamuk yumuşaklığı 1. kaliteyle aynı olan en hızlı satılan fiyat/performans grubu.
+                  </p>
+                </div>
+                <dl className="space-y-2 pt-4 border-t border-zinc-200 text-xs">
+                  <div className="flex justify-between gap-2">
+                    <dt className="text-zinc-500">İplik &amp; Dokuma:</dt>
+                    <dd className="font-semibold text-zinc-900 text-right">%100 Pamuk Bukle &amp; Kadife</dd>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <dt className="text-zinc-500">Önerilen Kullanım:</dt>
+                    <dd className="font-semibold text-[#9A743E] text-right">Toptancı, Mağaza, Yurt, Apart</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div className="rounded-xl bg-[#FAF8F5] border border-zinc-200 hover:border-[#C5A47E] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300">
+                <div>
+                  <div className="flex items-center justify-between pb-4 mb-4 border-b border-zinc-200">
+                    <span className="text-xs font-bold tracking-[0.2em] text-[#9A743E] uppercase">
+                      03 • 3. KALİTE &amp; KİLOLUK
+                    </span>
+                    <span className="text-[11px] font-semibold text-zinc-500">İhracat Fazlası</span>
+                  </div>
+                  <h4 className="font-luxury text-xl font-bold text-zinc-900 mb-2.5">
+                    Tartı Bazlı Stok &amp; Kampanya Serisi
+                  </h4>
+                  <p className="text-sm text-zinc-600 leading-relaxed mb-5">
+                    Yüksek sirkülasyonlu kampanya reyonları, pazar tezgâhları, şantiyeler ve toplu ekonomik alım yapan işletmeler için kilogram veya paket bazlı en avantajlı parti mallar.
+                  </p>
+                </div>
+                <dl className="space-y-2 pt-4 border-t border-zinc-200 text-xs">
+                  <div className="flex justify-between gap-2">
+                    <dt className="text-zinc-500">Satış Biçimi:</dt>
+                    <dd className="font-semibold text-zinc-900 text-right">KG Bazlı / Tasnifli Paket</dd>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <dt className="text-zinc-500">Önerilen Kullanım:</dt>
+                    <dd className="font-semibold text-[#9A743E] text-right">Pazar, Kampanya, Şantiye</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* 01 - 04 Architectural Columns */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-12 pt-12 border-t border-zinc-200">
           {PILLARS.map((item) => (
