@@ -42,10 +42,10 @@ const FOOTER_RIGHTS: LocalizedText = {
 };
 
 const SEO_KEYWORDS_LINE: LocalizedText = {
-  tr: 'Denizli Toptan Havlu • Toptan Bornoz • 1. 2. 3. Kalite Havlu & Bornoz • Nevresim Takımları & Lastikli Çarşaf • Ayak İzli Banyo Paspası • Sıvı Geçirmez Yatak Alezi • Otel Havlusu (50x90, 70x140, 90x150) • İhracat Fazlası Kiloluk Stok Havlu • Mağaza, Otel, Yurt ve İşletmelere Toptan & Perakende Tedarik',
-  en: 'Denizli Wholesale Towels • Wholesale Bathrobes • 1st, 2nd, 3rd Quality Towels & Bathrobes • Duvet Cover Sets & Fitted Sheets • Footprint Bath Mats • Waterproof Mattress Protectors • Hotel Towels (50x90, 70x140, 90x150) • Export-Surplus Per-Kg Stock Towels',
-  de: 'Denizli Großhandel Handtücher • Großhandel Bademäntel • 1., 2. & 3. Qualität Handtücher & Bademäntel • Bettwäsche-Sets & Spannbettlaken • Badematten • Wasserdichte Matratzenschoner • Hotelhandtücher • Exportüberschuss Lagerhandtücher pro Kg',
-  bg: 'Денизли кърпи на едро • Халати на едро • 1-во, 2-ро и 3-то качество кърпи и халати • Спални комплекти и чаршафи • Постелки за баня • Непромокаеми протектори за матраци • Хотелски кърпи • Стокови кърпи на килограм',
+  tr: 'Denizli Merkezefendi Akçeşme merkez depomuzdan mağazalara, işletmelere, yurtlara ve otellere 1. 2. 3. kalite toptan ve perakende havlu, otel havlusu, yetişkin ve çocuk bornoz, nevresim takımı, banyo paspası, sıvı geçirmez alez ve kiloluk stok havlu tedariği.',
+  en: 'Direct wholesale and retail supply from our Denizli Akcesme central warehouse: 1st, 2nd, and 3rd quality towels, hotel towels, adult & kids bathrobes, duvet cover sets, bath mats, waterproof mattress protectors, and per-kg stock towels.',
+  de: 'Direktlieferung ab unserem Lager in Denizli: Handtücher, Hotelhandtücher, Bademäntel, Bettwäsche-Sets, Badematten, wasserdichte Matratzenschoner und Lagerhandtücher pro Kg in 1., 2. & 3. Qualität.',
+  bg: 'Директна доставка от склада ни в Денизли: хавлиени кърпи, хотелски кърпи, халати, спални комплекти, постелки за баня, непромокаеми протектори и стокови кърпи на килограм в 1-во, 2-ро и 3-то качество.',
 };
 
 const TAG_1: LocalizedText = {

@@ -12,10 +12,10 @@ import MobileQuickBar from './components/MobileQuickBar';
 import { Language, LocalizedText } from './data/productsData';
 
 const PAGE_TITLES: LocalizedText = {
-  tr: 'Aslancan Tekstil Denizli | Toptan & Perakende Havlu, Bornoz, Nevresim Takımı, Paspas, Sıvı Geçirmez Alez (1. 2. 3. Kalite)',
-  en: 'Aslancan Textile Denizli | Wholesale & Retail Towels, Bathrobes, Duvet Sets, Bath Mats & Waterproof Protectors (1st, 2nd, 3rd Quality)',
-  de: 'Aslancan Textil Denizli | Groß- & Einzelhandel Handtücher, Bademäntel, Bettwäsche, Badematten & Matratzenschoner (1., 2. & 3. Qualität)',
-  bg: 'Асланджан Текстил Денизли | Търговия на едро и дребно с кърпи, халати, спално бельо, постелки и протектори (1, 2, 3 качество)',
+  tr: 'Denizli Toptan Havlu & Bornoz | Aslancan Tekstil',
+  en: 'Denizli Wholesale Towels & Bathrobes | Aslancan Textile',
+  de: 'Denizli Großhandel Handtücher & Bademäntel | Aslancan Textil',
+  bg: 'Денизли Кърпи и Халати на Едро | Асланджан Текстил',
 };
 
 const FLOATING_CTA: LocalizedText = {

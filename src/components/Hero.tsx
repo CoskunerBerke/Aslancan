@@ -106,6 +106,7 @@ const Hero: React.FC<HeroProps> = ({ lang, onGoToContact }) => {
           loop
           muted
           playsInline
+          preload="metadata"
           poster="/images/textile-poster.jpg"
           className="w-full h-full object-cover object-center scale-[1.03]"
         >
