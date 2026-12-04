@@ -143,6 +143,40 @@ const Footer: React.FC<FooterProps> = ({ lang }) => {
               07. Ev Tekstili & Masa Örtüsü
             </a>
           </nav>
+
+          <nav
+            aria-label="Denizli Alım ve Teknik Rehberler"
+            className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 border-t border-white/10 text-[11px] text-zinc-400"
+          >
+            <span className="text-[#D4AF7A] font-semibold uppercase tracking-wider">Rehberler:</span>
+            <a
+              href="/denizlide-ucuz-havlu-bornoz-nereden-alinir.html"
+              className="hover:text-white transition-colors"
+            >
+              Denizli’de Ucuz Havlu & Bornoz Nereden Alınır?
+            </a>
+            <a href="/denizli-ceyiz-toptancilari.html" className="hover:text-white transition-colors">
+              Denizli Çeyiz Toptancıları
+            </a>
+            <a
+              href="/50x90-70x140-havlu-gsm-rehberi.html"
+              className="hover:text-white transition-colors"
+            >
+              50x90 & 70x140 Havlu GSM Rehberi
+            </a>
+            <a
+              href="/kuafor-berber-spor-salonu-havlusu.html"
+              className="hover:text-white transition-colors"
+            >
+              Kuaför, Berber & Spor Salonu Havlusu
+            </a>
+            <a
+              href="/antalya-mugla-izmir-otel-tekstili.html"
+              className="hover:text-white transition-colors"
+            >
+              Antalya, Muğla & İzmir Otel Tekstili
+            </a>
+          </nav>
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
