@@ -15,6 +15,11 @@
     @apply bg-[#FAF8F5] text-zinc-900 font-sans antialiased selection:bg-[#C5A47E] selection:text-zinc-950;
   }
 
+  :focus-visible {
+    outline: 2px solid #C5A47E;
+    outline-offset: 2px;
+  }
+
   h1, h2, .font-luxury {
     font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
   }
@@ -26,6 +31,26 @@
   h3, h4, .font-display {
     font-family: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   }
+}
+
+/* Subtle Architectural Linen Weave & Editorial Dividers */
+.bg-linen-weave {
+  background-image:
+    linear-gradient(rgba(154, 116, 62, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(154, 116, 62, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.divider-gold-hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(197, 164, 126, 0.55) 20%,
+    rgba(212, 175, 122, 0.75) 50%,
+    rgba(197, 164, 126, 0.55) 80%,
+    transparent 100%
+  );
 }
 
 /* Luxury Metallic Champagne Gold Text & Shimmer */
@@ -172,8 +197,24 @@
   animation: editorialReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-editorial-in,
+  .animate-modal-in,
   .animate-luxury-aura,
   .luxury-shimmer::after {
     animation: none !important;

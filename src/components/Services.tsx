@@ -88,6 +88,8 @@ const PRODUCT_GUIDE_URLS: Record<string, { href: string; label: string; extraHre
   'bornoz-grubu': {
     href: '/denizli-toptan-bornoz.html',
     label: 'Bornoz Beden & Fiyat Rehberi',
+    extraHref: '/denizli-cocuk-bornozu-toptan.html',
+    extraLabel: 'Çocuk Bornozu Rehberi',
   },
   'nevresim-takimlari-grubu': {
     href: '/denizli-nevresim-takimi-carsaf.html',
@@ -95,15 +97,21 @@ const PRODUCT_GUIDE_URLS: Record<string, { href: string; label: string; extraHre
   },
   'paspas-ve-sivi-gecirmez-alez': {
     href: '/denizli-banyo-paspasi-sivi-gecirmez-alez.html',
-    label: 'Paspas & Alez Fiyat Rehberi',
+    label: 'Paspas & Alez Rehberi',
+    extraHref: '/denizli-sivi-gecirmez-alez-toptan.html',
+    extraLabel: 'Sıvı Geçirmez Alez Toptan',
   },
   'ev-tekstili-grubu': {
     href: '/denizli-ev-tekstili-masa-ortusu.html',
-    label: 'Ev Tekstili & Masa Örtüsü Rehberi',
+    label: 'Ev Tekstili & Masa Örtüsü',
+    extraHref: '/denizli-ev-havlusu-toptan.html',
+    extraLabel: 'Ev Havlusu Rehberi',
   },
   'stok-kiloluk-havlular': {
     href: '/denizli-kiloluk-stok-havlu.html',
     label: 'Kiloluk Stok Havlu Fiyat Rehberi',
+    extraHref: '/denizli-toptan-havlu-fiyatlari-2026.html',
+    extraLabel: '2026 Fiyat Rehberi',
   },
   'stok-kiloluk-havlu-paketli': {
     href: '/denizli-kiloluk-stok-havlu.html',
@@ -118,6 +126,125 @@ const PRODUCT_GUIDE_URLS: Record<string, { href: string; label: string; extraHre
     label: 'Kiloluk Stok Havlu Fiyat Rehberi',
   },
 };
+
+interface HubDirectoryItem {
+  num: string;
+  href: string;
+  eyebrow: string;
+  title: string;
+  desc: string;
+}
+
+const CORE_PRODUCT_HUBS: HubDirectoryItem[] = [
+  {
+    num: '01',
+    href: '/denizli-toptan-havlu.html',
+    eyebrow: 'HAVLU GRUBU',
+    title: 'Denizli Toptan Havlu (50x90, 70x140, 90x150)',
+    desc: 'Mağaza, toptancı ve işletmeler için 1., 2. ve 3. kalite %100 pamuk el/yüz, banyo ve battal havlu teknik tablosu.',
+  },
+  {
+    num: '02',
+    href: '/denizli-otel-havlusu.html',
+    eyebrow: 'DENİZLİ OTEL HAVLUSU',
+    title: 'Denizli Otel Havlusu (20/2 Ring & 16/1 Çift Dikişli)',
+    desc: 'Endüstriyel yıkamaya ve ağartıcıya dayanıklı 450–600 GSM optik beyaz otel havlusu ve 50x70 ayak havlusu rehberi.',
+  },
+  {
+    num: '03',
+    href: '/denizli-toptan-bornoz.html',
+    eyebrow: 'YETİŞKİN & ÇOCUK BORNOZ',
+    title: 'Denizli Toptan Bornoz (S–XXL & 2–14 Yaş)',
+    desc: 'Şal yaka, kimono ve kapüşonlu %100 Denizli pamuğu 1., 2. ve 3. kalite yetişkin büyük beden ve çocuk bornozları.',
+  },
+  {
+    num: '04',
+    href: '/denizli-nevresim-takimi-carsaf.html',
+    eyebrow: 'NEVRESİM TAKIMI & ÇARŞAF',
+    title: 'Toptan Nevresim Takımı & Lastikli Çarşaf',
+    desc: 'Tek ve çift kişilik 83/120 tel çizgili saten, pamuk ranforce nevresim takımları, fitted/düz çarşaf ve yastık kılıfı.',
+  },
+  {
+    num: '05',
+    href: '/denizli-banyo-paspasi-sivi-gecirmez-alez.html',
+    eyebrow: 'BANYO PASPASI & ALEZ',
+    title: '50x70 Ayak İzli Paspas & Sıvı Geçirmez Alez',
+    desc: 'Yüksek gramajlı ayak izli Yunan bordürlü banyo paspasları ve nefes alan membranlı sıvı geçirmez yatak koruyucular.',
+  },
+  {
+    num: '06',
+    href: '/denizli-kiloluk-stok-havlu.html',
+    eyebrow: 'KİLOLUK STOK HAVLU',
+    title: 'İhracat Fazlası & 1. 2. 3. Kalite Kiloluk Havlu',
+    desc: 'Kampanya reyonu, mağaza ve toptancılar için tartı bazlı yüksek kâr marjlı ihracat fazlası paketli stok havlular.',
+  },
+  {
+    num: '07',
+    href: '/denizli-ev-tekstili-masa-ortusu.html',
+    eyebrow: 'EV TEKSTİLİ & MASA ÖRTÜSÜ',
+    title: 'Ev Tekstili, Çeyizlik Setler & Masa Örtüsü',
+    desc: 'Çeyiz mağazaları ve işletmeler için kutulu/poşetli ev tekstili grupları, kapitoneli yastık alezi ve dokuma masa örtüleri.',
+  },
+];
+
+const SECTOR_GUIDE_HUBS: HubDirectoryItem[] = [
+  {
+    num: '01',
+    href: '/denizli-ev-havlusu-toptan.html',
+    eyebrow: 'EV & ÇEYİZ HAVLUSU',
+    title: 'Denizli Ev Havlusu Toptan & Çeyizlik Seriler',
+    desc: 'Günlük ve çeyizlik %100 pamuk bukle/kadife ev havlusu modellerinde 1., 2. ve 3. kalite renkli & jakarlı seçenekler.',
+  },
+  {
+    num: '02',
+    href: '/denizli-tekstil-toptancilari.html',
+    eyebrow: 'DENİZLİ TOPTAN MERKEZİ',
+    title: 'Denizli Tekstil Toptancıları & Akçeşme Depo',
+    desc: 'Merkezefendi Akçeşme’den aracısız fabrika çıkış havlu, bornoz, nevresim ve 81 ile ambar tedarik rehberi.',
+  },
+  {
+    num: '03',
+    href: '/denizli-cocuk-bornozu-toptan.html',
+    eyebrow: 'ÇOCUK BORNOZU (2–14 YAŞ)',
+    title: 'Denizli Toptan Çocuk Bornozu (Kapüşonlu & Şal)',
+    desc: '2–14 yaş arası yumuşak %100 pamuk bukle çocuk bornozlarında yaş-beden ölçü tablosu ve toptan paket fiyatları.',
+  },
+  {
+    num: '04',
+    href: '/denizli-sivi-gecirmez-alez-toptan.html',
+    eyebrow: 'YATAK KORUYUCU ALEZ',
+    title: 'Sıvı Geçirmez Yatak Alezi Toptan (90x200–180x200)',
+    desc: 'Otel, yurt, hastane ve ev tekstili mağazaları için PU membranlı havlu, kapitoneli ve tam kenarlı fitted alez çeşitleri.',
+  },
+  {
+    num: '05',
+    href: '/denizli-hamam-spa-plaj-havlusu.html',
+    eyebrow: 'HAMAM • SPA • PLAJ',
+    title: 'Hamam, Spa & 90x150 Battal Plaj Havlusu',
+    desc: 'Termal tesis, hamam, masaj salonu ve plaj işletmeleri için 550–750 GSM yüksek gramajlı battal boy pamuk havlular.',
+  },
+  {
+    num: '06',
+    href: '/denizli-toptan-havlu-fiyatlari-2026.html',
+    eyebrow: '2026 GÜNCEL FİYAT REHBERİ',
+    title: '2026 Denizli Toptan Havlu & Bornoz Fiyatları',
+    desc: '1., 2., 3. kalite ve kiloluk havlularda GSM, iplik (20/2–16/1) ve adet bazlı maliyet hesaplama rehberi.',
+  },
+  {
+    num: '07',
+    href: '/kuafor-berber-spor-salonu-havlusu.html',
+    eyebrow: 'KUAFÖR • BERBER • FİTNESS',
+    title: 'Kuaför, Berber & Spor Salonu Havlusu Toptan',
+    desc: 'Sık yıkamaya dayanıklı 30x50, 50x90 ve 50x100 boya/ter emici kuaför, berber ve spor salonu havluları.',
+  },
+];
+
+const EXTRA_SPECIALTY_LINKS: { href: string; label: string }[] = [
+  { href: '/50x90-70x140-havlu-gsm-rehberi.html', label: '50x90 & 70x140 Havlu GSM Rehberi' },
+  { href: '/denizli-ceyiz-toptancilari.html', label: 'Denizli Çeyiz Toptancıları' },
+  { href: '/denizlide-ucuz-havlu-bornoz-nereden-alinir.html', label: 'Denizli’de Uygun Havlu & Bornoz Rehberi' },
+  { href: '/antalya-mugla-izmir-otel-tekstili.html', label: 'Antalya, Muğla & İzmir Otel Tekstili' },
+];
 
 const Services: React.FC<ServicesProps> = ({ lang, onSelectProductForContact }) => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
@@ -147,6 +274,9 @@ const Services: React.FC<ServicesProps> = ({ lang, onSelectProductForContact }) 
 
   useEffect(() => {
     if (!previewProduct) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const modalImages =
       previewProduct.images && previewProduct.images.length > 0
         ? previewProduct.images
@@ -163,11 +293,17 @@ const Services: React.FC<ServicesProps> = ({ lang, onSelectProductForContact }) 
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [previewProduct]);
 
   return (
-    <section id="urunler" className="py-16 sm:py-24 bg-[#F6F3EC] border-t border-zinc-200">
+    <section
+      id="urunler"
+      className="py-16 sm:py-24 bg-[#F6F3EC] bg-linen-weave border-t border-zinc-200"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header & Single-Row Side-by-Side Category Filter */}
         <div className="mb-10 sm:mb-14">
@@ -420,122 +556,122 @@ const Services: React.FC<ServicesProps> = ({ lang, onSelectProductForContact }) 
           })}
         </div>
 
-        {/* Architectural 01-06 Local SEO Guide & Direct Technical Specification Links */}
-        <div className="mt-14 pt-12 border-t border-zinc-300/80">
-          <div className="flex items-center gap-3 mb-3">
-            <span className="w-8 h-[1.5px] bg-[#9A743E] shrink-0" />
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9A743E]">
-              DENİZLİ MERKEZEFENDİ AKÇEŞME • TOPTAN & PERAKENDE TEDARİK REHBERİ
-            </p>
+        {/* Architectural 2-Part Denizli Wholesale & Retail Supply Directory */}
+        <div className="mt-16 pt-12 border-t border-zinc-300/90">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-9">
+            <div>
+              <div className="flex items-center gap-3 mb-2.5">
+                <span className="w-8 h-[1.5px] bg-[#9A743E] shrink-0" />
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9A743E]">
+                  DENİZLİ MERKEZEFENDİ AKÇEŞME • TOPTAN &amp; PERAKENDE TEDARİK REHBERİ
+                </p>
+              </div>
+              <h3 className="font-luxury text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
+                Denizli 1. 2. 3. Kalite Ürün Grupları &amp; Sektörel Fiyat Rehberleri
+              </h3>
+            </div>
+            <a
+              href="#iletisim"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#9A743E] hover:text-zinc-950 transition-colors underline underline-offset-4 whitespace-nowrap shrink-0"
+            >
+              <span>Tüm Gruplar İçin Toptan Teklif Alın</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+            </a>
           </div>
-          <h3 className="font-luxury text-xl sm:text-2xl font-bold text-zinc-900 mb-6">
-            Denizli 1. 2. 3. Kalite Havlu, Bornoz, Nevresim Takımı, Paspas ve Sıvı Geçirmez Alez Teknik Sayfaları
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <a
-              href="/denizli-toptan-havlu.html"
-              className="bg-white border border-zinc-200 hover:border-[#C5A47E] rounded-lg p-5 transition-all group"
-            >
-              <span className="block text-[11px] font-bold tracking-widest text-[#9A743E] mb-1">
-                01 • HAVLU GRUBU
-              </span>
-              <h4 className="font-bold text-zinc-900 text-sm sm:text-base mb-1.5 group-hover:text-[#9A743E] transition-colors">
-                Denizli Toptan Havlu (50x90, 70x140, 90x150)
-              </h4>
-              <p className="text-xs text-zinc-600 leading-relaxed">
-                Mağaza, toptancı ve işletmeler için 1. kalite, 2. kalite ve 3. kalite %100 pamuk el/yüz, banyo ve battal havlu teknik tablosu.
-              </p>
-            </a>
 
-            <a
-              href="/denizli-otel-havlusu.html"
-              className="bg-white border border-zinc-200 hover:border-[#C5A47E] rounded-lg p-5 transition-all group"
-            >
-              <span className="block text-[11px] font-bold tracking-widest text-[#9A743E] mb-1">
-                02 • DENİZLİ OTEL HAVLUSU
+          {/* Part 1: Ana Ürün Grupları (01 - 07) */}
+          <div className="mb-10">
+            <div className="flex items-center justify-between gap-4 pb-3 mb-5 border-b border-zinc-300/80">
+              <div className="flex items-center gap-3">
+                <span className="font-luxury text-sm font-bold text-[#9A743E]">I.</span>
+                <h4 className="font-display text-sm sm:text-base font-bold uppercase tracking-[0.14em] text-zinc-900">
+                  Ana Ürün Grupları
+                </h4>
+              </div>
+              <span className="text-[11px] font-semibold tracking-wider uppercase text-zinc-500">
+                01 — 07 Teknik Katalog
               </span>
-              <h4 className="font-bold text-zinc-900 text-sm sm:text-base mb-1.5 group-hover:text-[#9A743E] transition-colors">
-                Denizli Otel Havlusu (20/2 Ring & 16/1 Çift Dikişli)
-              </h4>
-              <p className="text-xs text-zinc-600 leading-relaxed">
-                Endüstriyel yıkamaya ve ağartıcıya dayanıklı 450-600 GSM 1. 2. 3. kalite optik beyaz otel havlusu ve 50x70 ayak havlusu rehberi.
-              </p>
-            </a>
+            </div>
 
-            <a
-              href="/denizli-toptan-bornoz.html"
-              className="bg-white border border-zinc-200 hover:border-[#C5A47E] rounded-lg p-5 transition-all group"
-            >
-              <span className="block text-[11px] font-bold tracking-widest text-[#9A743E] mb-1">
-                03 • YETİŞKİN & ÇOCUK BORNOZ
-              </span>
-              <h4 className="font-bold text-zinc-900 text-sm sm:text-base mb-1.5 group-hover:text-[#9A743E] transition-colors">
-                Denizli Toptan Bornoz (S-XXL & 2-14 Yaş)
-              </h4>
-              <p className="text-xs text-zinc-600 leading-relaxed">
-                Bornoz satan mağaza ve işletmelere özel 1. 2. 3. kalite şal yaka, kimono ve kapüşonlu yetişkin büyük beden ile çocuk bornozu beden tablosu.
-              </p>
-            </a>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {CORE_PRODUCT_HUBS.map((hub) => (
+                <a
+                  key={hub.href}
+                  href={hub.href}
+                  className="bg-white border border-zinc-200 hover:border-[#C5A47E] rounded-lg p-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-14px_rgba(154,116,62,0.22)] group flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <span className="text-[11px] font-bold tracking-[0.16em] text-[#9A743E]">
+                        {hub.num} • {hub.eyebrow}
+                      </span>
+                      <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-[#9A743E] group-hover:translate-x-0.5 transition-all shrink-0" />
+                    </div>
+                    <h5 className="font-bold text-zinc-900 text-sm sm:text-[15px] mb-1.5 group-hover:text-[#9A743E] transition-colors leading-snug">
+                      {hub.title}
+                    </h5>
+                    <p className="text-xs text-zinc-600 leading-relaxed">{hub.desc}</p>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
 
-            <a
-              href="/denizli-nevresim-takimi-carsaf.html"
-              className="bg-white border border-zinc-200 hover:border-[#C5A47E] rounded-lg p-5 transition-all group"
-            >
-              <span className="block text-[11px] font-bold tracking-widest text-[#9A743E] mb-1">
-                04 • NEVRESİM TAKIMI & ÇARŞAF
+          {/* Part 2: Özel Sektör & Fiyat Rehberleri (01 - 07) */}
+          <div className="rounded-xl bg-[#09090B] text-white border border-[#C5A47E]/35 p-6 sm:p-8 shadow-[0_24px_55px_-18px_rgba(0,0,0,0.28)]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-6 border-b border-white/10">
+              <div className="flex items-center gap-3">
+                <span className="font-luxury text-sm font-bold text-[#D4AF7A]">II.</span>
+                <h4 className="font-display text-sm sm:text-base font-bold uppercase tracking-[0.14em] text-white">
+                  Özel Sektör &amp; Fiyat Rehberleri
+                </h4>
+              </div>
+              <span className="text-[11px] font-semibold tracking-wider uppercase text-[#E5C99B]">
+                01 — 07 İhtisas &amp; 2026 Fiyat Kılavuzları
               </span>
-              <h4 className="font-bold text-zinc-900 text-sm sm:text-base mb-1.5 group-hover:text-[#9A743E] transition-colors">
-                Toptan Nevresim Takımı & Lastikli Çarşaf
-              </h4>
-              <p className="text-xs text-zinc-600 leading-relaxed">
-                Tek ve çift kişilik çizgili saten, pamuk ranforce nevresim takımları, lastikli (fitted) çarşaf, düz çarşaf ve 50x70 yastık kılıfı ölçüleri.
-              </p>
-            </a>
+            </div>
 
-            <a
-              href="/denizli-banyo-paspasi-sivi-gecirmez-alez.html"
-              className="bg-white border border-zinc-200 hover:border-[#C5A47E] rounded-lg p-5 transition-all group"
-            >
-              <span className="block text-[11px] font-bold tracking-widest text-[#9A743E] mb-1">
-                05 • BANYO PASPASI & ALEZ
-              </span>
-              <h4 className="font-bold text-zinc-900 text-sm sm:text-base mb-1.5 group-hover:text-[#9A743E] transition-colors">
-                50x70 Ayak İzli Paspas & Sıvı Geçirmez Alez
-              </h4>
-              <p className="text-xs text-zinc-600 leading-relaxed">
-                Yüksek gramajlı ayak izli ve Greek bordürlü pamuk banyo paspasları ile PU membranlı/kapitoneli sıvı geçirmez yatak koruyucu alez ebatları.
-              </p>
-            </a>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {SECTOR_GUIDE_HUBS.map((hub) => (
+                <a
+                  key={hub.href}
+                  href={hub.href}
+                  className="bg-zinc-900/80 border border-white/10 hover:border-[#C5A47E]/75 hover:bg-zinc-900 rounded-lg p-5 transition-all duration-300 group flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <span className="text-[11px] font-bold tracking-[0.16em] text-[#D4AF7A]">
+                        {hub.num} • {hub.eyebrow}
+                      </span>
+                      <ArrowRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-[#E5C99B] group-hover:translate-x-0.5 transition-all shrink-0" />
+                    </div>
+                    <h5 className="font-bold text-white text-sm sm:text-[15px] mb-1.5 group-hover:text-[#E5C99B] transition-colors leading-snug">
+                      {hub.title}
+                    </h5>
+                    <p className="text-xs text-zinc-400 leading-relaxed">{hub.desc}</p>
+                  </div>
+                </a>
+              ))}
+            </div>
 
-            <a
-              href="/denizli-kiloluk-stok-havlu.html"
-              className="bg-white border border-zinc-200 hover:border-[#C5A47E] rounded-lg p-5 transition-all group"
-            >
-              <span className="block text-[11px] font-bold tracking-widest text-[#9A743E] mb-1">
-                06 • KİLOLUK STOK HAVLU
+            {/* Compact Hairline Strip for Additional Regional & GSM Guides */}
+            <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#D4AF7A] shrink-0">
+                Ek Teknik &amp; Bölge Rehberleri:
               </span>
-              <h4 className="font-bold text-zinc-900 text-sm sm:text-base mb-1.5 group-hover:text-[#9A743E] transition-colors">
-                İhracat Fazlası & 1. 2. 3. Kalite Kiloluk Havlu
-              </h4>
-              <p className="text-xs text-zinc-600 leading-relaxed">
-                Mağaza, toptancı ve kampanya satışları için yüksek kâr marjlı 1. 2. 3. kalite ve ihracat fazlası kiloluk renkli, jakarlı ve beyaz stok havlular.
-              </p>
-            </a>
-
-            <a
-              href="/denizli-ev-tekstili-masa-ortusu.html"
-              className="bg-white border border-zinc-200 hover:border-[#C5A47E] rounded-lg p-5 transition-all group"
-            >
-              <span className="block text-[11px] font-bold tracking-widest text-[#9A743E] mb-1">
-                07 • EV TEKSTİLİ & MASA ÖRTÜSÜ
-              </span>
-              <h4 className="font-bold text-zinc-900 text-sm sm:text-base mb-1.5 group-hover:text-[#9A743E] transition-colors">
-                Ev Tekstili, Çeyizlik Setler & Masa Örtüsü
-              </h4>
-              <p className="text-xs text-zinc-600 leading-relaxed">
-                Çeyiz mağazaları ve işletmeler için kutulu/poşetli ev tekstili grupları, kapitoneli yastık koruyucular ve leke tutmaz masa örtüsü çeşitleri.
-              </p>
-            </a>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                {EXTRA_SPECIALTY_LINKS.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-zinc-300 hover:text-[#E5C99B] transition-colors underline decoration-white/20 hover:decoration-[#D4AF7A] underline-offset-4"
+                  >
+                    <span>{item.label}</span>
+                    <ArrowRight className="w-3 h-3 shrink-0" />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -543,12 +679,15 @@ const Services: React.FC<ServicesProps> = ({ lang, onSelectProductForContact }) 
       {/* Product Lightbox Modal */}
       {previewProduct && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={previewProduct.title[lang]}
           onClick={() => setPreviewProduct(null)}
-          className="fixed inset-0 z-50 bg-zinc-950/85 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#09090B]/88 backdrop-blur-md flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-zinc-950 border border-[#C5A47E]/40 rounded-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
+            className="animate-modal-in bg-[#09090B] border border-[#C5A47E]/45 rounded-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
           >
             {(() => {
               const modalImages =

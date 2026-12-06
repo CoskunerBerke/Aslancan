@@ -9,14 +9,54 @@ Options -Indexes
 # Default UTF-8 encoding for Turkish characters in llms.txt & HTML
 AddDefaultCharset UTF-8
 
-# Proper MIME types for video, SVG, and AI llms.txt files
+# Proper MIME types for video, SVG, WebP, JSON, XML, and AI llms.txt files
 <IfModule mod_mime.c>
   AddType video/mp4 .mp4
   AddType image/svg+xml .svg
+  AddType image/webp .webp
+  AddType application/xml .xml
+  AddType application/json .json
   AddType "text/plain; charset=UTF-8" .txt
 </IfModule>
 
-# Security Headers for Linux Apache / LiteSpeed Hosting
+# GZIP Compression for Core Web Vitals (HTML, CSS, JS, SVG, XML, JSON, TXT)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript
+  AddOutputFilterByType DEFLATE application/javascript application/x-javascript application/json application/xml application/xhtml+xml application/rss+xml
+  AddOutputFilterByType DEFLATE image/svg+xml font/ttf font/otf font/woff
+</IfModule>
+
+# Browser Caching (mod_expires) — Long cache for static assets, short cache for HTML/XML/TXT
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 month"
+
+  # Fresh HTML, Sitemap & AI LLMs files (1 hour)
+  ExpiresByType text/html "access plus 1 hour"
+  ExpiresByType application/xml "access plus 1 hour"
+  ExpiresByType text/xml "access plus 1 hour"
+  ExpiresByType text/plain "access plus 1 hour"
+  ExpiresByType application/json "access plus 1 hour"
+
+  # Stylesheets & Scripts (1 month)
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType text/javascript "access plus 1 month"
+
+  # Images, Icons, Video & Fonts (1 year)
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/jpg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/gif "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+</IfModule>
+
+# Security Headers & Explicit Cache-Control for Linux Apache / LiteSpeed Hosting
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
@@ -24,9 +64,22 @@ AddDefaultCharset UTF-8
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
   Header always set X-XSS-Protection "1; mode=block"
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' data: blob:; frame-src https://maps.google.com https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me;"
+
+  <FilesMatch "\.(html|xml|txt|json)$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=2592000"
+    Header append Vary Accept-Encoding
+  </FilesMatch>
+
+  <FilesMatch "\.(jpg|jpeg|png|webp|gif|svg|ico|mp4|woff|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
 </IfModule>
 
-# Canonicalize www to non-www (301 Permanent Redirect - safe behind LiteSpeed reverse proxy) + SPA Routing
+# Canonicalize www to non-www (301 Permanent Redirect - safe behind LiteSpeed reverse proxy; NEVER add HTTPS redirect here) + SPA Routing
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /

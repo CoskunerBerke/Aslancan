@@ -1,5 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, Mail, MapPin, Send, MessageCircle, CheckCircle2, ChevronDown } from 'lucide-react';
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Send,
+  MessageCircle,
+  CheckCircle2,
+  ChevronDown,
+  ExternalLink,
+} from 'lucide-react';
 import { Language, LocalizedText } from '../data/productsData';
 
 interface ContactSectionProps {
@@ -286,6 +295,57 @@ const TEXTS: Record<string, LocalizedText> = {
     de: 'Häufig gestellte Fragen (Großhandel, Einzelhandel & Versand)',
     bg: 'Често задавани въпроси (На едро, на дребно и доставка)',
   },
+  faqEyebrow: {
+    tr: 'MÜŞTERİ & TEDARİK BİLGİ MERKEZİ',
+    en: 'CLIENT & WHOLESALE INFORMATION',
+    de: 'KUNDEN- & GROSSHANDELSINFOS',
+    bg: 'ИНФОРМАЦИЯ ЗА КЛИЕНТИ И ДОСТАВКИ',
+  },
+  qualityLabel: {
+    tr: 'Tercih Edilen Kalite Sınıfı',
+    en: 'Preferred Quality Grade',
+    de: 'Gewünschte Qualitätsstufe',
+    bg: 'Предпочитано качество',
+  },
+  mapEyebrow: {
+    tr: 'DENİZLİ MERKEZ DEPO KONUMU',
+    en: 'DENIZLI CENTRAL WAREHOUSE LOCATION',
+    de: 'STANDORT ZENTRALLAGER DENIZLI',
+    bg: 'ЛОКАЦИЯ НА ЦЕНТРАЛНИЯ СКЛАД В ДЕНИЗЛИ',
+  },
+  mapDirections: {
+    tr: 'Google Haritalarda Yol Tarifi Al',
+    en: 'Get Directions on Google Maps',
+    de: 'Route in Google Maps öffnen',
+    bg: 'Упътване в Google Карти',
+  },
+};
+
+const QUALITY_OPTIONS_BY_LANG: Record<Language, string[]> = {
+  tr: [
+    '1. Kalite (Vitrin & Otel)',
+    '2. Kalite (Ekonomik)',
+    '3. Kalite / Kiloluk Stok',
+    '1. 2. 3. Kalite Karışık Teklif',
+  ],
+  en: [
+    '1st Quality (Retail & Hotel)',
+    '2nd Quality (Value)',
+    '3rd Quality / Per-Kg Stock',
+    'Mixed 1st–3rd Grade Quote',
+  ],
+  de: [
+    '1. Qualität (Fachhandel & Hotel)',
+    '2. Qualität (Preiswert)',
+    '3. Qualität / Kiloware',
+    'Kombi-Angebot (1.–3. Wahl)',
+  ],
+  bg: [
+    '1-во качество (Магазин и Хотел)',
+    '2-ро качество (Икономично)',
+    '3-то качество / На кг',
+    'Комбинирана оферта (1–3 кач.)',
+  ],
 };
 
 function sanitizeInput(val: string): string {
@@ -296,18 +356,14 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
   const [fullName, setFullName] = useState('');
   const [userPhone, setUserPhone] = useState('');
   const [userCity, setUserCity] = useState('');
-  const [qualityGrade, setQualityGrade] = useState('1. Kalite (Vitrin & Otel)');
+  const [qualityIdx, setQualityIdx] = useState<number>(0);
   const [requestedProduct, setRequestedProduct] = useState('');
   const [sentNotice, setSentNotice] = useState(false);
   const [openFaq, setOpenFaq] = useState<number>(0);
 
   const quickProducts = QUICK_PRODUCTS_BY_LANG[lang];
-  const qualityOptions = [
-    '1. Kalite (Vitrin & Otel)',
-    '2. Kalite (Ekonomik)',
-    '3. Kalite / Kiloluk Stok',
-    '1. 2. 3. Kalite Karışık Teklif',
-  ];
+  const qualityOptions = QUALITY_OPTIONS_BY_LANG[lang];
+  const qualityGrade = qualityOptions[qualityIdx] || qualityOptions[0];
 
   useEffect(() => {
     if (selectedProduct) {
@@ -356,7 +412,10 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
   };
 
   return (
-    <section id="iletisim" className="py-16 sm:py-24 bg-[#F6F3EC] border-t border-zinc-200">
+    <section
+      id="iletisim"
+      className="py-16 sm:py-24 bg-[#F6F3EC] bg-linen-weave border-t border-zinc-200"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-10 sm:mb-14">
           <div className="flex items-center gap-3 mb-3">
@@ -368,12 +427,18 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
           <h2 className="font-luxury text-2xl sm:text-4xl lg:text-5xl font-bold text-zinc-900 tracking-tight">
             {TEXTS.title[lang]}
           </h2>
-          <p className="text-zinc-600 text-sm sm:text-base mt-3">{TEXTS.subtitle[lang]}</p>
+          <p className="text-zinc-600 text-sm sm:text-base mt-3 leading-relaxed">
+            {TEXTS.subtitle[lang]}
+          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-10 sm:mb-12">
           {/* Left: Clean Architectural Contact Details (5 cols) */}
-          <div className="lg:col-span-5 bg-white rounded-xl p-5 sm:p-9 border border-[#C5A47E]/35 shadow-sm flex flex-col justify-between">
+          <div className="relative lg:col-span-5 bg-white rounded-xl p-5 sm:p-9 border border-[#C5A47E]/40 shadow-[0_18px_45px_-20px_rgba(0,0,0,0.12)] flex flex-col justify-between overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#9A743E] via-[#D4AF7A] to-transparent"
+            />
             <div className="divide-y divide-zinc-200">
               <div className="pb-5">
                 <span className="block text-xs font-bold uppercase tracking-wider text-zinc-400">
@@ -422,25 +487,29 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
             <div className="pt-6 mt-6 border-t border-zinc-200 flex flex-col sm:flex-row gap-3">
               <a
                 href="tel:+905358235885"
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white text-sm font-semibold transition-colors whitespace-nowrap"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-[#09090B] hover:bg-zinc-800 text-white text-sm font-semibold transition-colors whitespace-nowrap"
               >
-                <Phone className="w-4 h-4 text-[#D4AF7A]" />
+                <Phone className="w-4 h-4 text-[#D4AF7A] shrink-0" />
                 <span>{TEXTS.callBtn[lang]}</span>
               </a>
               <a
                 href="https://wa.me/905358235885?text=Merhaba%20Aslancan%20Tekstil,%20ürünleriniz%20ve%20fiyatlarınız%20hakkında%20bilgi%20almak%20istiyorum."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="luxury-shimmer flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-gold-metallic text-zinc-950 text-sm font-bold transition-all whitespace-nowrap"
+                className="luxury-shimmer flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-gold-metallic text-zinc-950 text-sm font-bold transition-all whitespace-nowrap shadow-[0_8px_22px_rgba(212,175,122,0.25)]"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4 shrink-0" />
                 <span>{TEXTS.waBtn[lang]}</span>
               </a>
             </div>
           </div>
 
           {/* Right: 4-Field Direct Order & Inquiry Form (7 cols) */}
-          <div className="lg:col-span-7 bg-white rounded-xl p-5 sm:p-9 border border-[#C5A47E]/35 shadow-sm">
+          <div className="relative lg:col-span-7 bg-white rounded-xl p-5 sm:p-9 border border-[#C5A47E]/40 shadow-[0_18px_45px_-20px_rgba(0,0,0,0.12)] overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#D4AF7A] to-[#9A743E]"
+            />
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-zinc-200">
               <div>
                 <h3 className="font-luxury text-xl sm:text-2xl font-bold text-zinc-900">
@@ -448,8 +517,8 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-600 mt-0.5">{TEXTS.formSub[lang]}</p>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-zinc-950 text-[#E5C99B] px-3.5 py-2 rounded-lg border border-[#C5A47E]/30 whitespace-nowrap self-start sm:self-auto shrink-0">
-                <Phone className="w-3.5 h-3.5 text-[#D4AF7A]" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-[#09090B] text-[#E5C99B] px-3.5 py-2 rounded-lg border border-[#C5A47E]/35 whitespace-nowrap self-start sm:self-auto shrink-0">
+                <Phone className="w-3.5 h-3.5 text-[#D4AF7A] shrink-0" />
                 <span>0535 823 58 85</span>
               </span>
             </div>
@@ -474,7 +543,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder={TEXTS.field1Placeholder[lang]}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-300 text-zinc-900 text-base sm:text-sm focus:outline-none focus:border-zinc-950"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-300 bg-[#FAF8F5]/60 focus:bg-white text-zinc-900 text-base sm:text-sm transition-all focus:outline-none focus:border-[#9A743E] focus:ring-2 focus:ring-[#C5A47E]/25"
                   />
                 </div>
 
@@ -496,7 +565,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
                     value={userPhone}
                     onChange={(e) => setUserPhone(e.target.value)}
                     placeholder={TEXTS.field2Placeholder[lang]}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-300 text-zinc-900 text-base sm:text-sm focus:outline-none focus:border-zinc-950"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-300 bg-[#FAF8F5]/60 focus:bg-white text-zinc-900 text-base sm:text-sm transition-all focus:outline-none focus:border-[#9A743E] focus:ring-2 focus:ring-[#C5A47E]/25"
                   />
                 </div>
               </div>
@@ -519,27 +588,27 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
                   value={userCity}
                   onChange={(e) => setUserCity(e.target.value)}
                   placeholder={TEXTS.field3Placeholder[lang]}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-300 text-zinc-900 text-base sm:text-sm focus:outline-none focus:border-zinc-950"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-300 bg-[#FAF8F5]/60 focus:bg-white text-zinc-900 text-base sm:text-sm transition-all focus:outline-none focus:border-[#9A743E] focus:ring-2 focus:ring-[#C5A47E]/25"
                 />
               </div>
 
               {/* Kalite Sınıfı Seçici */}
               <div>
                 <span className="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5">
-                  Tercih Edilen Kalite Sınıfı
+                  {TEXTS.qualityLabel[lang]}
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {qualityOptions.map((grade) => {
-                    const active = qualityGrade === grade;
+                  {qualityOptions.map((grade, idx) => {
+                    const active = qualityIdx === idx;
                     return (
                       <button
                         key={grade}
                         type="button"
-                        onClick={() => setQualityGrade(grade)}
-                        className={`px-2.5 py-2 rounded-lg border text-[11px] sm:text-xs font-semibold transition-all text-center ${
+                        onClick={() => setQualityIdx(idx)}
+                        className={`px-2.5 py-2.5 rounded-lg border text-[11px] sm:text-xs font-semibold transition-all text-center ${
                           active
-                            ? 'bg-zinc-950 text-[#E5C99B] border-[#C5A47E] shadow-sm'
-                            : 'bg-[#FAF8F5] text-zinc-700 border-zinc-300 hover:border-[#C5A47E]'
+                            ? 'bg-[#09090B] text-[#E5C99B] border-[#C5A47E] shadow-sm'
+                            : 'bg-[#FAF8F5] text-zinc-700 border-zinc-300 hover:border-[#C5A47E] hover:text-zinc-950'
                         }`}
                       >
                         {grade}
@@ -558,7 +627,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
                   {TEXTS.field4Label[lang]}
                 </label>
 
-                {/* Quick Product Group Selector Chips */}
+                {/* Quick Product Group Selector */}
                 <div className="flex flex-wrap gap-1.5 mb-2.5">
                   {quickProducts.map((item) => {
                     const isSelected = requestedProduct.includes(item);
@@ -567,15 +636,19 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
                         key={item}
                         type="button"
                         onClick={() =>
-                          setRequestedProduct((prev) => (prev ? `${item} — ${prev}` : `${item} `))
+                          setRequestedProduct((prev) => {
+                            if (prev.includes(item)) return prev;
+                            return prev ? `${item} — ${prev}` : `${item} `;
+                          })
                         }
-                        className={`text-[11px] font-semibold px-2.5 py-1 rounded border transition-colors ${
+                        className={`text-[11px] font-semibold px-2.5 py-1.5 rounded border transition-colors ${
                           isSelected
-                            ? 'bg-zinc-950 text-[#E5C99B] border-zinc-950'
+                            ? 'bg-[#09090B] text-[#E5C99B] border-[#09090B]'
                             : 'bg-[#FAF8F5] text-zinc-700 border-zinc-300 hover:border-[#C5A47E]'
                         }`}
                       >
-                        + {item}
+                        {isSelected ? '✓ ' : '+ '}
+                        {item}
                       </button>
                     );
                   })}
@@ -590,7 +663,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
                   value={requestedProduct}
                   onChange={(e) => setRequestedProduct(e.target.value)}
                   placeholder={TEXTS.field4Placeholder[lang]}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-300 text-zinc-900 text-base sm:text-sm focus:outline-none focus:border-zinc-950"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-300 bg-[#FAF8F5]/60 focus:bg-white text-zinc-900 text-base sm:text-sm transition-all focus:outline-none focus:border-[#9A743E] focus:ring-2 focus:ring-[#C5A47E]/25"
                 />
               </div>
 
@@ -604,7 +677,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <button
                   type="submit"
-                  className="luxury-shimmer w-full py-4 px-5 rounded-lg bg-gold-metallic text-zinc-950 font-bold text-sm transition-all shadow-md inline-flex items-center justify-center gap-2"
+                  className="luxury-shimmer w-full py-4 px-5 rounded-lg bg-gold-metallic text-zinc-950 font-bold text-sm transition-all shadow-[0_10px_26px_rgba(212,175,122,0.28)] inline-flex items-center justify-center gap-2"
                 >
                   <Send className="w-4 h-4 shrink-0" />
                   <span>{TEXTS.submitPrimary[lang]}</span>
@@ -613,7 +686,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
                 <button
                   type="button"
                   onClick={handleSendMailAndPhone}
-                  className="w-full py-4 px-5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2"
+                  className="w-full py-4 px-5 rounded-lg bg-[#09090B] hover:bg-zinc-800 text-white font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2"
                 >
                   <Mail className="w-4 h-4 text-[#D4AF7A] shrink-0" />
                   <span>{TEXTS.submitSecondary[lang]}</span>
@@ -623,24 +696,38 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
           </div>
         </div>
 
-        {/* SEO-Rich Architectural FAQ Accordion (01 - 03) */}
-        <div className="mb-12 bg-white rounded-xl border border-[#C5A47E]/35 p-6 sm:p-8 shadow-sm">
-          <h3 className="font-luxury text-xl sm:text-2xl font-bold text-zinc-900 mb-5">
+        {/* SEO-Rich Architectural FAQ Accordion (01 - 06) */}
+        <div className="mb-12 bg-white rounded-xl border border-[#C5A47E]/40 p-6 sm:p-8 shadow-sm">
+          <div className="flex items-center gap-3 mb-2">
+            <span className="w-7 h-[1.5px] bg-[#9A743E] shrink-0" />
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#9A743E]">
+              {TEXTS.faqEyebrow[lang]}
+            </p>
+          </div>
+          <h3 className="font-luxury text-xl sm:text-2xl font-bold text-zinc-900 mb-6">
             {TEXTS.faqHeading[lang]}
           </h3>
           <div className="divide-y divide-zinc-200">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div key={item.num} className="py-3.5 first:pt-0 last:pb-0">
+                <div
+                  key={item.num}
+                  className={`py-4 first:pt-1 last:pb-1 transition-colors ${
+                    isOpen ? 'border-l-2 border-l-[#C5A47E] pl-4 -ml-4' : ''
+                  }`}
+                >
                   <button
                     type="button"
+                    aria-expanded={isOpen}
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="w-full flex items-center justify-between gap-4 text-left"
+                    className="w-full flex items-center justify-between gap-4 text-left group"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="text-xs font-bold text-[#9A743E]">{item.num}</span>
-                      <span className="text-sm sm:text-base font-bold text-zinc-900">
+                      <span className="font-luxury text-sm font-bold text-[#9A743E] shrink-0">
+                        {item.num}
+                      </span>
+                      <span className="text-sm sm:text-base font-bold text-zinc-900 group-hover:text-[#9A743E] transition-colors">
                         {item.q[lang]}
                       </span>
                     </div>
@@ -662,17 +749,38 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
         </div>
 
         {/* Embedded Google Map (Merkezefendi / Akçeşme 2612 Sokak 28/2 Denizli) */}
-        <div className="rounded-xl overflow-hidden border border-[#C5A47E]/35 bg-white h-[280px] sm:h-[360px] shadow-sm">
-          <iframe
-            title="Aslancan Tekstil — Merkezefendi Akçeşme 2612 Sokak 28/2 Denizli"
-            src="https://maps.google.com/maps?q=Ak%C3%A7e%C5%9Fme+Mahallesi+2612+Sokak+No+28+Merkezefendi+Denizli&t=&z=16&ie=UTF8&iwloc=&output=embed"
-            width="100%"
-            height="100%"
-            style={{ border: 0 }}
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
+        <div className="rounded-xl overflow-hidden border border-[#C5A47E]/40 bg-white shadow-sm">
+          <div className="px-5 sm:px-6 py-4 bg-[#09090B] text-white border-b border-[#C5A47E]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span className="block text-[10px] font-bold uppercase tracking-[0.22em] text-[#D4AF7A]">
+                {TEXTS.mapEyebrow[lang]}
+              </span>
+              <p className="text-xs sm:text-sm font-semibold text-zinc-200 mt-0.5">
+                {TEXTS.addressValue[lang]}
+              </p>
+            </div>
+            <a
+              href="https://maps.google.com/?q=Ak%C3%A7e%C5%9Fme+Mahallesi+2612+Sokak+No+28+Merkezefendi+Denizli"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E5C99B] hover:text-white transition-colors whitespace-nowrap shrink-0 underline decoration-[#C5A47E]/50 underline-offset-4"
+            >
+              <span>{TEXTS.mapDirections[lang]}</span>
+              <ExternalLink className="w-3.5 h-3.5 text-[#D4AF7A] shrink-0" />
+            </a>
+          </div>
+          <div className="h-[280px] sm:h-[360px]">
+            <iframe
+              title="Aslancan Tekstil — Merkezefendi Akçeşme 2612 Sokak 28/2 Denizli"
+              src="https://maps.google.com/maps?q=Ak%C3%A7e%C5%9Fme+Mahallesi+2612+Sokak+No+28+Merkezefendi+Denizli&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
         </div>
       </div>
     </section>

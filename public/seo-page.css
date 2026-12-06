@@ -119,6 +119,80 @@ header {
   color: #E5C99B;
 }
 
+/* Mobile & Tablet Pill-Free Editorial Quick-Category Sub-Nav (<1024px) */
+.mobile-subnav {
+  background: #111110;
+  border-bottom: 1px solid rgba(197, 164, 126, 0.24);
+  position: relative;
+}
+
+.mobile-subnav::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 34px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(17, 17, 16, 0) 0%, #111110 92%);
+}
+
+.mobile-subnav-track {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0 36px 0 20px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.mobile-subnav-track::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-subnav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 2px solid transparent;
+  color: #D4D4D8;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.mobile-subnav a:hover {
+  color: #F3E3C3;
+}
+
+.mobile-subnav a.active,
+.mobile-subnav a[aria-current="page"] {
+  color: #E5C99B;
+  border-bottom-color: #D4AF7A;
+}
+
+@media (min-width: 1024px) {
+  .mobile-subnav {
+    display: none;
+  }
+}
+
+/* Accessible Keyboard Focus Indicator */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid #D4AF7A;
+  outline-offset: 2px;
+}
+
 .nav-actions {
   display: flex;
   align-items: center;
@@ -433,8 +507,12 @@ p {
 
 @media (min-width: 768px) {
   .quote-grid {
-    grid-template-columns: 1fr 1fr 0.9fr auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.9fr) auto;
   }
+}
+
+.quote-field {
+  min-width: 0;
 }
 
 .quote-field label {
@@ -450,14 +528,25 @@ p {
 .quote-field select,
 .quote-field input {
   width: 100%;
+  max-width: 100%;
+  min-height: 44px;
   padding: 11px 12px;
   border-radius: 8px;
   border: 1px solid #D4D4D8;
   background: #FAF8F5;
   color: #09090B;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 500;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.quote-field select {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  padding-right: 28px;
+  cursor: pointer;
 }
 
 .quote-field select:focus,
@@ -465,6 +554,7 @@ p {
   outline: none;
   border-color: #9A743E;
   background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(197, 164, 126, 0.22);
 }
 
 /* Specification Tables */
@@ -505,8 +595,12 @@ p {
   text-transform: uppercase;
 }
 
+.spec-table tbody tr {
+  transition: background-color 0.18s ease;
+}
+
 .spec-table tbody tr:hover {
-  background: #FAF8F5;
+  background: #F6F1E8;
 }
 
 /* Architectural Numbered Cards */
@@ -522,12 +616,13 @@ p {
   border: 1px solid #E4E4E7;
   border-radius: 10px;
   padding: 24px;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
 .card:hover {
   border-color: #C5A47E;
-  box-shadow: 0 18px 38px -18px rgba(154, 116, 62, 0.22);
+  transform: translateY(-2px);
+  box-shadow: 0 22px 42px -20px rgba(154, 116, 62, 0.26);
 }
 
 .card-num {
@@ -553,6 +648,12 @@ p {
   border: 1px solid #E4E4E7;
   border-radius: 10px;
   padding: 20px 24px;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.faq-item:hover {
+  border-color: rgba(197, 164, 126, 0.65);
+  box-shadow: 0 14px 30px -20px rgba(154, 116, 62, 0.22);
 }
 
 .faq-item h3 {
@@ -624,13 +725,15 @@ p {
   border: 1px solid #E4E4E7;
   background: #FAF8F5;
   font-size: 0.86rem;
-  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .internal-links a:hover {
   border-color: #C5A47E;
   background: #FFFFFF;
   color: #9A743E;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -16px rgba(154, 116, 62, 0.3);
 }
 
 /* Obsidian Footer */
@@ -691,4 +794,75 @@ footer a {
 .mobile-quick-wa {
   background: linear-gradient(135deg, #D4AF7A 0%, #B88E52 100%);
   color: #09090B;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Clean Editorial Print Stylesheet for Wholesale GSM/Spec Sheets */
+@media print {
+  header,
+  .mobile-subnav,
+  .mobile-quick-bar,
+  .quote-box,
+  .cta-row,
+  .internal-links {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #09090B !important;
+    padding-bottom: 0 !important;
+    font-size: 11pt;
+  }
+
+  .hero,
+  .review-box,
+  footer {
+    background: #FFFFFF !important;
+    color: #09090B !important;
+    border-color: #D4D4D8 !important;
+    box-shadow: none !important;
+    padding: 18px 0 !important;
+  }
+
+  .hero h1,
+  .hero-lead,
+  .trust-strip,
+  .review-box p,
+  footer,
+  footer strong,
+  footer a {
+    color: #09090B !important;
+  }
+
+  .kicker,
+  .review-box .review-stars {
+    color: #7A5C2E !important;
+  }
+
+  .table-wrap,
+  .card,
+  .faq-item {
+    box-shadow: none !important;
+    border-color: #D4D4D8 !important;
+    break-inside: avoid;
+  }
+
+  .spec-table th {
+    background: #F4F4F5 !important;
+    color: #09090B !important;
+  }
 }

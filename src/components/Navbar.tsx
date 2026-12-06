@@ -37,6 +37,13 @@ const LANG_CARD_HEADER: LocalizedText = {
   bg: 'ИЗБОР НА ЕЗИК',
 };
 
+const LANG_COUNT_LABEL: LocalizedText = {
+  tr: '4 Dil',
+  en: '4 Langs',
+  de: '4 Sprachen',
+  bg: '4 Езика',
+};
+
 const NAV_ITEMS: { href: string; label: LocalizedText }[] = [
   {
     href: '#kurumsal',
@@ -86,6 +93,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onGoToContact }) =>
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setLangDropdownOpen(false);
+        setMobileMenuOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -105,32 +113,47 @@ const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onGoToContact }) =>
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-zinc-950/95 backdrop-blur-xl border-b border-[#C5A47E]/25 py-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.45)]'
-          : 'bg-zinc-950/80 backdrop-blur-md border-b border-white/10 py-4'
+          ? 'bg-[#09090B]/95 backdrop-blur-xl border-b border-[#C5A47E]/30 py-3 shadow-[0_14px_38px_rgba(0,0,0,0.52)]'
+          : 'bg-[#09090B]/82 backdrop-blur-md border-b border-white/10 py-3.5 sm:py-4'
       }`}
     >
+      {/* Subtle Architectural Top Champagne-Gold Hairline */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#D4AF7A]/60 to-transparent transition-opacity duration-300 ${
+          scrolled ? 'opacity-100' : 'opacity-45'
+        }`}
+      />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-2 sm:gap-4">
+        <div className="flex items-center justify-between gap-2 sm:gap-3 lg:gap-4">
           {/* Left: Real AT Monogram Logo & Brand Name (shrink-0 & whitespace-nowrap) */}
-          <a href="#" className="flex items-center gap-2.5 sm:gap-3.5 shrink-0 group">
-            <AslancanLogo className="w-9 h-9 sm:w-11 sm:h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" />
+          <a
+            href="#"
+            aria-label="Aslancan Tekstil Denizli"
+            className="flex items-center gap-2.5 sm:gap-3 shrink-0 group"
+          >
+            <AslancanLogo className="w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" />
             <div className="whitespace-nowrap">
-              <span className="block font-brand text-white font-bold text-base sm:text-lg tracking-[0.12em] sm:tracking-[0.14em] leading-none">
+              <span className="block font-brand text-white font-bold text-[15px] sm:text-base xl:text-lg tracking-[0.12em] sm:tracking-[0.15em] leading-none">
                 ASLANCAN
               </span>
-              <span className="block text-gold-metallic text-[9px] sm:text-[10px] font-semibold tracking-[0.18em] sm:tracking-[0.26em] uppercase mt-1">
+              <span className="block text-gold-metallic text-[9px] sm:text-[10px] font-semibold tracking-[0.18em] sm:tracking-[0.24em] uppercase mt-1">
                 {BRAND_SUBTITLE[lang]}
               </span>
             </div>
           </a>
 
-          {/* Center: Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
+          {/* Center: Single-Line Navigation Links */}
+          <nav
+            aria-label="Ana Menü"
+            className="hidden lg:flex items-center gap-4 xl:gap-7 shrink-0"
+          >
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="text-sm font-medium text-zinc-200 hover:text-[#E5C99B] transition-colors whitespace-nowrap tracking-wide"
+                className="relative py-1 text-[13px] xl:text-sm font-medium text-zinc-200 hover:text-[#E5C99B] transition-colors whitespace-nowrap shrink-0 tracking-wide after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1.5px] after:bg-[#D4AF7A] after:scale-x-0 after:origin-left hover:after:scale-x-100 after:transition-transform after:duration-300"
               >
                 {item.label[lang]}
               </a>
@@ -138,7 +161,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onGoToContact }) =>
           </nav>
 
           {/* Right: Language Dropdown Card + Phone + Contact CTA */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 xl:gap-2.5 shrink-0">
             {/* Downward Language Dropdown Card Container */}
             <div ref={dropdownRef} className="relative shrink-0">
               <button
@@ -146,9 +169,9 @@ const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onGoToContact }) =>
                 onClick={() => setLangDropdownOpen((prev) => !prev)}
                 aria-expanded={langDropdownOpen}
                 aria-haspopup="listbox"
-                className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2 rounded-lg border border-[#C5A47E]/40 bg-zinc-900/90 hover:bg-zinc-800 text-white text-xs sm:text-sm font-semibold transition-all whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-lg border border-[#C5A47E]/40 bg-zinc-900/90 hover:bg-zinc-800 hover:border-[#D4AF7A]/70 text-white text-xs xl:text-sm font-semibold transition-all whitespace-nowrap shrink-0"
               >
-                <Globe className="w-4 h-4 text-[#D4AF7A] shrink-0" />
+                <Globe className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#D4AF7A] shrink-0" />
                 <span className="font-bold text-[#E5C99B]">{currentLangObj.shortLabel}</span>
                 <span className="hidden xl:inline text-zinc-200">{currentLangObj.nativeName}</span>
                 <ChevronDown
@@ -162,13 +185,13 @@ const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onGoToContact }) =>
               {langDropdownOpen && (
                 <div
                   role="listbox"
-                  className="absolute right-0 top-full mt-2 w-56 rounded-xl bg-zinc-950 border border-[#C5A47E]/50 shadow-[0_24px_60px_rgba(0,0,0,0.85)] p-2 z-50"
+                  className="animate-modal-in absolute right-0 top-full mt-2 w-56 rounded-xl bg-[#09090B] border border-[#C5A47E]/50 shadow-[0_24px_60px_rgba(0,0,0,0.88)] p-2 z-50"
                 >
                   <div className="px-3 py-1.5 border-b border-white/10 mb-1 flex items-center justify-between">
                     <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#D4AF7A]">
                       {LANG_CARD_HEADER[lang]}
                     </span>
-                    <span className="text-[10px] text-zinc-400">4 Dil</span>
+                    <span className="text-[10px] text-zinc-400">{LANG_COUNT_LABEL[lang]}</span>
                   </div>
 
                   <div className="flex flex-col gap-1">
@@ -221,51 +244,53 @@ const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onGoToContact }) =>
 
             <a
               href="tel:+905358235885"
-              className="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-white hover:bg-white/10 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 border border-white/10"
+              className="hidden md:inline-flex items-center gap-1.5 xl:gap-2 px-2.5 xl:px-3.5 py-2 rounded-lg text-white hover:bg-white/10 hover:border-[#C5A47E]/45 text-xs xl:text-sm font-semibold transition-all whitespace-nowrap shrink-0 border border-white/15"
             >
-              <Phone className="w-4 h-4 text-[#D4AF7A] shrink-0" />
+              <Phone className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#D4AF7A] shrink-0" />
               <span>0535 823 58 85</span>
             </a>
 
             <button
               type="button"
               onClick={onGoToContact}
-              className="luxury-shimmer hidden sm:inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg bg-gold-metallic text-zinc-950 text-xs sm:text-sm font-bold transition-all whitespace-nowrap shrink-0 shadow-[0_8px_24px_rgba(212,175,122,0.28)]"
+              className="luxury-shimmer hidden sm:inline-flex items-center gap-1.5 xl:gap-2 px-3.5 xl:px-5 py-2 xl:py-2.5 rounded-lg bg-gold-metallic text-zinc-950 text-xs xl:text-sm font-bold transition-all whitespace-nowrap shrink-0 shadow-[0_8px_24px_rgba(212,175,122,0.28)]"
             >
-              <MessageSquare className="w-4 h-4 shrink-0" />
+              <MessageSquare className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
               <span>{CONTACT_BTN_TEXT[lang]}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg text-zinc-200 hover:text-white hover:bg-white/10 shrink-0"
+              aria-expanded={mobileMenuOpen}
+              className="lg:hidden p-2 rounded-lg text-zinc-200 hover:text-white hover:bg-white/10 border border-white/10 shrink-0"
               aria-label="Menü"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden mt-3 pt-3 pb-4 border-t border-white/10 space-y-2">
+          <div className="lg:hidden mt-3 pt-3 pb-4 border-t border-[#C5A47E]/25 space-y-1">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block py-2 text-sm font-medium text-zinc-200 hover:text-[#E5C99B]"
+                className="flex items-center justify-between py-2.5 px-2 rounded-lg text-sm font-medium text-zinc-200 hover:text-[#E5C99B] hover:bg-white/5 transition-colors"
               >
-                {item.label[lang]}
+                <span>{item.label[lang]}</span>
+                <span className="text-[#D4AF7A]/70 text-xs">→</span>
               </a>
             ))}
             <div className="pt-3 flex flex-col sm:flex-row gap-2.5">
               <a
                 href="tel:+905358235885"
-                className="flex items-center justify-center gap-2 py-2.5 rounded-lg bg-white/10 text-white text-sm font-semibold"
+                className="flex items-center justify-center gap-2 py-2.5 rounded-lg bg-white/10 border border-white/15 text-white text-sm font-semibold whitespace-nowrap"
               >
-                <Phone className="w-4 h-4 text-[#D4AF7A]" />
+                <Phone className="w-4 h-4 text-[#D4AF7A] shrink-0" />
                 <span>0535 823 58 85</span>
               </a>
               <button
@@ -274,9 +299,9 @@ const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onGoToContact }) =>
                   setMobileMenuOpen(false);
                   onGoToContact();
                 }}
-                className="flex items-center justify-center gap-2 py-2.5 rounded-lg bg-gold-metallic text-zinc-950 text-sm font-bold"
+                className="flex items-center justify-center gap-2 py-2.5 rounded-lg bg-gold-metallic text-zinc-950 text-sm font-bold whitespace-nowrap"
               >
-                <MessageSquare className="w-4 h-4" />
+                <MessageSquare className="w-4 h-4 shrink-0" />
                 <span>{MOBILE_CTA_LONG[lang]}</span>
               </button>
             </div>
