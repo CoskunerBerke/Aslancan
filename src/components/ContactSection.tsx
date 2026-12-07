@@ -434,6 +434,8 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
   const qualityGrade = qualityOptions[qualityIdx] || qualityOptions[0];
 
   const canUsePointerFx = () =>
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
     window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -667,7 +669,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
                     rel="noopener noreferrer"
                     onMouseMove={handleMagneticMove}
                     onMouseLeave={handleMagneticLeave}
-                    className="luxury-shimmer group w-full py-4 px-5 rounded-xl bg-gold-metallic text-zinc-950 font-bold text-sm shadow-[0_12px_30px_rgba(212,175,122,0.3)] transition-[transform,box-shadow] duration-200 ease-out will-change-transform flex items-center justify-between gap-3"
+                    className="luxury-shimmer group w-full py-4 px-5 rounded-xl bg-gold-metallic text-zinc-950 font-bold text-sm shadow-[0_12px_30px_rgba(212,175,122,0.3)] transition-[transform,box-shadow] duration-200 ease-out flex items-center justify-between gap-3"
                   >
                     <span className="inline-flex items-center gap-2.5">
                       <MessageCircle className="w-4 h-4 shrink-0" />
@@ -686,7 +688,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
                     href="tel:+905358235885"
                     onMouseMove={handleMagneticMove}
                     onMouseLeave={handleMagneticLeave}
-                    className="group w-full py-3.5 px-5 rounded-xl bg-white/[0.05] hover:bg-white text-white hover:text-zinc-950 border border-[#C5A47E]/40 hover:border-white font-semibold text-sm transition-[transform,background-color,color,border-color] duration-200 ease-out will-change-transform flex items-center justify-between gap-3"
+                    className="group w-full py-3.5 px-5 rounded-xl bg-white/[0.05] hover:bg-white text-white hover:text-zinc-950 border border-[#C5A47E]/40 hover:border-white font-semibold text-sm transition-[transform,background-color,color,border-color] duration-200 ease-out flex items-center justify-between gap-3"
                   >
                     <span className="inline-flex items-center gap-2.5 tabular-nums">
                       <Phone className="w-4 h-4 text-[#D4AF7A] group-hover:text-[#9A743E] shrink-0 transition-colors" />

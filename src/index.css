@@ -12,9 +12,11 @@
     -webkit-text-size-adjust: 100%;
   }
 
-  /* Ensure position: sticky works reliably inside root wrapper without horizontal scroll */
-  #root > div {
-    overflow-x: clip !important;
+  /* Ensure position: sticky works reliably inside root wrapper without horizontal scroll (iOS Safari fallback safe) */
+  @supports (overflow: clip) {
+    #root > div {
+      overflow-x: clip !important;
+    }
   }
 
   body {
@@ -278,74 +280,104 @@
   transition-delay: 240ms;
 }
 
-/* Interactive 3D Perspective Tilt + Cursor-Tracking Champagne-Gold Spotlight */
+/* Interactive 3D Perspective Tilt + Cursor-Tracking Champagne-Gold Spotlight (Zero GPU overhead on touch devices) */
 .tilt-spotlight-card {
   position: relative;
-  transform-style: preserve-3d;
-  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
   transition:
-    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease,
-    box-shadow 0.35s ease;
-  will-change: transform;
-}
-
-.tilt-spotlight-card.is-tilting {
-  transition:
-    transform 0.08s linear,
     border-color 0.3s ease,
     box-shadow 0.35s ease;
 }
 
-.spotlight-glow {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  opacity: var(--spot-o, 0);
-  transition: opacity 0.3s ease;
-  background: radial-gradient(
-    380px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(212, 175, 122, 0.22) 0%,
-    rgba(212, 175, 122, 0.06) 42%,
-    transparent 70%
-  );
-  z-index: 25;
-}
-
+.spotlight-glow,
 .spotlight-glow-dark {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  opacity: var(--spot-o, 0);
-  transition: opacity 0.3s ease;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(243, 227, 195, 0.22) 0%,
-    rgba(212, 175, 122, 0.09) 40%,
-    transparent 68%
-  );
-  z-index: 25;
+  display: none;
 }
 
-/* Magnetic CTA Button Elasticity */
 .magnetic-btn {
-  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
   transition:
-    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
     background-color 0.25s ease,
     border-color 0.25s ease,
     box-shadow 0.3s ease;
-  will-change: transform;
 }
 
-.magnetic-btn.is-magnetic-active {
-  transition:
-    transform 0.08s linear,
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.3s ease;
+@media (hover: hover) and (pointer: fine) {
+  .tilt-spotlight-card {
+    transform-style: preserve-3d;
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+    transition:
+      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.3s ease,
+      box-shadow 0.35s ease;
+  }
+
+  .tilt-spotlight-card:hover,
+  .tilt-spotlight-card.is-tilting {
+    will-change: transform;
+  }
+
+  .tilt-spotlight-card.is-tilting {
+    transition:
+      transform 0.08s linear,
+      border-color 0.3s ease,
+      box-shadow 0.35s ease;
+  }
+
+  .spotlight-glow {
+    display: block;
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: var(--spot-o, 0);
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      380px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(212, 175, 122, 0.22) 0%,
+      rgba(212, 175, 122, 0.06) 42%,
+      transparent 70%
+    );
+    z-index: 25;
+  }
+
+  .spotlight-glow-dark {
+    display: block;
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: var(--spot-o, 0);
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(243, 227, 195, 0.22) 0%,
+      rgba(212, 175, 122, 0.09) 40%,
+      transparent 68%
+    );
+    z-index: 25;
+  }
+
+  /* Magnetic CTA Button Elasticity */
+  .magnetic-btn {
+    transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+    transition:
+      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .magnetic-btn:hover,
+  .magnetic-btn.is-magnetic-active {
+    will-change: transform;
+  }
+
+  .magnetic-btn.is-magnetic-active {
+    transition:
+      transform 0.08s linear,
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.3s ease;
+  }
 }
 
 /* Glossy 3D Sculpted Icon Gentle Float + Hover 3D Micro-Turn */

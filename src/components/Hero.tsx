@@ -109,8 +109,15 @@ const Hero: React.FC<HeroProps> = ({ lang, onGoToContact }) => {
   const { ref: ctaContactRef, magneticHandlers: ctaContactMag } = useMagnetic<HTMLButtonElement>(0.22, 8);
   const { ref: ctaPhoneRef, magneticHandlers: ctaPhoneMag } = useMagnetic<HTMLAnchorElement>(0.2, 7);
 
-  // Scroll-scrubbed parallax: loom video subtly scales/drifts & hero content lifts smoothly
+  // Scroll-scrubbed parallax: desktop-only so mobile touch scrolling stays 60/120fps over live video
   const handleHeroParallax = useCallback((_el: HTMLElement, _progress: number, scrollY: number) => {
+    if (
+      typeof window === 'undefined' ||
+      typeof window.matchMedia !== 'function' ||
+      !window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    ) {
+      return;
+    }
     const vh = window.innerHeight || 900;
     const ratio = Math.max(0, Math.min(1, scrollY / vh));
     if (videoLayerRef.current) {
@@ -143,7 +150,7 @@ const Hero: React.FC<HeroProps> = ({ lang, onGoToContact }) => {
       <div className="absolute inset-0 z-0 overflow-hidden">
         <div
           ref={videoLayerRef}
-          className="w-full h-full will-change-transform"
+          className="w-full h-full lg:will-change-transform"
           style={{ transform: 'translate3d(0, 0, 0) scale(1.03)' }}
         >
           <video
@@ -152,6 +159,7 @@ const Hero: React.FC<HeroProps> = ({ lang, onGoToContact }) => {
             loop
             muted
             playsInline
+            disableRemotePlayback
             preload="metadata"
             poster="/images/textile-poster.jpg"
             className="w-full h-full object-cover object-center"
@@ -163,14 +171,29 @@ const Hero: React.FC<HeroProps> = ({ lang, onGoToContact }) => {
         <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-[#09090B]/65" />
         {/* Supahero-inspired faint 48px Architectural Hairline Grid */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-hero-grid" />
-        <div className="pointer-events-none absolute -top-24 -left-24 w-[520px] h-[520px] rounded-full bg-[#D4AF7A]/[0.14] blur-[135px] animate-luxury-aura" />
-        <div className="pointer-events-none absolute bottom-16 right-10 w-[440px] h-[440px] rounded-full bg-[#C5A47E]/[0.12] blur-[125px] animate-luxury-aura" />
+        {/* Zero-GPU-Blur Ambient Gold Radial Glows (60/120fps on all phones & tablets) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-32 -left-32 w-[560px] h-[560px] rounded-full animate-luxury-aura"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(212, 175, 122, 0.16) 0%, rgba(212, 175, 122, 0.04) 45%, transparent 72%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-10 right-4 w-[480px] h-[480px] rounded-full animate-luxury-aura"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(197, 164, 126, 0.14) 0%, rgba(197, 164, 126, 0.03) 45%, transparent 72%)',
+          }}
+        />
       </div>
 
       {/* Main Content: Clean Breathable 7/5 Editorial & 3D Showcase Split */}
       <div
         ref={foregroundRef}
-        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto py-8 sm:py-12 lg:py-14 will-change-transform"
+        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto py-8 sm:py-12 lg:py-14 lg:will-change-transform"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-12 items-center">
           {/* Left 7 Columns: Verbatim Headline, Crisp 1-Line Subtitle & Magnetic CTAs */}

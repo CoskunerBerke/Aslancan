@@ -41,8 +41,15 @@ const ReviewRiver: React.FC<ReviewRiverProps> = ({ lang }) => {
       id="yorumlar"
       className="relative py-16 sm:py-24 bg-[#09090B] text-white overflow-hidden border-y border-[#C5A47E]/25"
     >
-      {/* Subtle Ambient Gold Glow */}
-      <div className="pointer-events-none absolute top-0 left-1/3 w-[440px] h-[440px] rounded-full bg-[#D4AF7A]/10 blur-[130px]" />
+      {/* Zero-GPU-Blur Ambient Gold Radial Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/3 w-[520px] h-[520px] rounded-full"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(212, 175, 122, 0.13) 0%, rgba(212, 175, 122, 0.03) 45%, transparent 72%)',
+        }}
+      />
 
       <div
         className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-12"
