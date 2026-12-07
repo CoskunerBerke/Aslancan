@@ -2,6 +2,8 @@ import React from 'react';
 import { Star, MessageCircle } from 'lucide-react';
 import { reviewsList } from '../data/reviewsData';
 import { Language, LocalizedText } from '../data/productsData';
+import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useMagnetic } from '../hooks/useKineticEffects';
 
 interface ReviewRiverProps {
   lang: Language;
@@ -15,17 +17,10 @@ const REVIEWS_BADGE: LocalizedText = {
 };
 
 const REVIEWS_TITLE: LocalizedText = {
-  tr: 'Türkiye Genelinden Otel, Yurt ve Mağaza Yorumları',
-  en: 'Reviews from Hotels, Dormitories, and Stores Nationwide',
-  de: 'Bewertungen von Hotels, Wohnheimen und Geschäften',
-  bg: 'Отзиви от хотели, общежития и магазини',
-};
-
-const REVIEWS_SUBTITLE: LocalizedText = {
-  tr: 'Antalya • İstanbul • Ankara • İzmir • Muğla • Afyonkarahisar — 81 İle Düzenli Ambar & Kargo Teslimatı',
-  en: 'Antalya • Istanbul • Ankara • Izmir • Mugla • Afyonkarahisar — Regular Delivery Across All 81 Provinces',
-  de: 'Antalya • Istanbul • Ankara • Izmir • Mugla • Afyonkarahisar — Regelmäßiger Versand in alle 81 Provinzen',
-  bg: 'Анталия • Истанбул • Анкара • Измир • Мугла • Афьонкарахисар — Редовни доставки в 81 области',
+  tr: '81 İlden Otel, Yurt ve Mağaza Yorumları',
+  en: 'Reviews from Hotels, Dorms & Stores',
+  de: 'Bewertungen von Hotels & Geschäften',
+  bg: 'Отзиви от хотели и магазини',
 };
 
 const REVIEWS_CTA: LocalizedText = {
@@ -36,35 +31,43 @@ const REVIEWS_CTA: LocalizedText = {
 };
 
 const ReviewRiver: React.FC<ReviewRiverProps> = ({ lang }) => {
+  const sectionRef = useScrollReveal<HTMLElement>();
+  const { ref: ctaRef, magneticHandlers } = useMagnetic<HTMLAnchorElement>(0.22, 8);
   const repeatedReviews = [...reviewsList, ...reviewsList];
 
   return (
     <section
+      ref={sectionRef}
       id="yorumlar"
       className="relative py-16 sm:py-24 bg-[#09090B] text-white overflow-hidden border-y border-[#C5A47E]/25"
     >
       {/* Subtle Ambient Gold Glow */}
       <div className="pointer-events-none absolute top-0 left-1/3 w-[440px] h-[440px] rounded-full bg-[#D4AF7A]/10 blur-[130px]" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-14">
+      <div
+        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-12"
+        data-reveal=""
+      >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6">
           <div>
             <div className="flex items-center gap-3 mb-3">
-              <span className="w-8 h-[1.5px] bg-[#D4AF7A] shrink-0" />
+              <span className="gold-rule-draw w-8 h-[1.5px] bg-[#D4AF7A] shrink-0" />
               <p className="text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-gold-metallic">
                 {REVIEWS_BADGE[lang]}
               </p>
             </div>
-            <h2 className="font-luxury text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+            <h2
+              data-reveal="clip"
+              className="font-luxury text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white"
+            >
               {REVIEWS_TITLE[lang]}
             </h2>
-            <p className="text-xs sm:text-sm text-zinc-400 mt-3 tracking-wide">
-              {REVIEWS_SUBTITLE[lang]}
-            </p>
           </div>
           <a
+            ref={ctaRef}
+            {...magneticHandlers}
             href="#iletisim"
-            className="luxury-shimmer inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-gold-metallic text-zinc-950 text-xs sm:text-sm font-bold transition-all self-start sm:self-auto whitespace-nowrap shrink-0 shadow-[0_12px_28px_rgba(212,175,122,0.24)]"
+            className="magnetic-btn luxury-shimmer inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-gold-metallic text-zinc-950 text-xs sm:text-sm font-bold self-start sm:self-auto whitespace-nowrap shrink-0 shadow-[0_12px_28px_rgba(212,175,122,0.24)]"
           >
             <MessageCircle className="w-4 h-4 shrink-0" />
             <span>{REVIEWS_CTA[lang]}</span>
@@ -87,14 +90,23 @@ const ReviewRiver: React.FC<ReviewRiverProps> = ({ lang }) => {
           {repeatedReviews.map((review, index) => (
             <article
               key={`${review.id}-${index}`}
-              className="w-[300px] sm:w-[385px] md:w-[430px] shrink-0 rounded-xl bg-zinc-900/85 border border-[#C5A47E]/25 border-t-2 border-t-[#C5A47E]/55 p-6 sm:p-7 flex flex-col justify-between shadow-[0_18px_40px_rgba(0,0,0,0.4)]"
+              className="relative w-[300px] sm:w-[385px] md:w-[420px] shrink-0 rounded-xl bg-zinc-900/85 border border-[#C5A47E]/25 p-6 sm:p-7 flex flex-col justify-between shadow-[0_18px_40px_rgba(0,0,0,0.4)] overflow-hidden"
             >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 inset-x-6 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF7A]/70 to-transparent"
+              />
               <div>
                 <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
-                  <div className="flex items-center gap-1 text-[#D4AF7A]" aria-label="5 / 5">
-                    {Array.from({ length: review.rating }).map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-[#D4AF7A]" />
-                    ))}
+                  <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-0.5 text-[#D4AF7A]" aria-label="5 / 5">
+                      {Array.from({ length: review.rating }).map((_, i) => (
+                        <Star key={i} className="w-3.5 h-3.5 fill-[#D4AF7A]" />
+                      ))}
+                    </div>
+                    <span className="tabular-nums-editorial text-[11px] font-bold text-[#E5C99B]">
+                      {review.rating}.0
+                    </span>
                   </div>
                   <span className="text-[11px] font-medium text-zinc-400 truncate">
                     {review.role[lang]}
