@@ -116,15 +116,15 @@ const COL_1_LINKS = [
   { href: '/denizli-toptan-havlu.html', label: 'Denizli Toptan Havlu (1. 2. 3. Kalite)' },
   { href: '/denizli-ev-havlusu-toptan.html', label: 'Denizli Ev Havlusu Toptan & Çeyizlik' },
   { href: '/denizli-otel-havlusu.html', label: 'Denizli Otel Havlusu (20/2 Ring & 16/1)' },
-  { href: '/denizli-toptan-bornoz.html', label: 'Denizli Toptan Bornoz (Yetişkin S–XXL)' },
+  { href: '/denizli-toptan-bornoz.html', label: 'Denizli Toptan Bornoz & Bornoz Takımı' },
   { href: '/denizli-cocuk-bornozu-toptan.html', label: 'Toptan Çocuk Bornozu (2–14 Yaş)' },
-  { href: '/denizli-kiloluk-stok-havlu.html', label: 'İhracat Fazlası Kiloluk Stok Havlu' },
+  { href: '/denizli-kiloluk-stok-havlu.html', label: 'Denizli Kilo ile Havlu & Kiloluk Stok' },
 ];
 
 const COL_2_LINKS = [
   {
     href: '/denizli-nevresim-takimi-carsaf.html',
-    label: 'Toptan Nevresim Takımı & Lastikli Çarşaf',
+    label: 'Nevresim Takımı, Çarşaf & Kumaş',
   },
   {
     href: '/denizli-sivi-gecirmez-alez-toptan.html',
@@ -144,13 +144,13 @@ const COL_2_LINKS = [
   },
   {
     href: '/denizli-ev-tekstili-masa-ortusu.html',
-    label: 'Ev Tekstili, Çeyiz & Masa Örtüsü',
+    label: 'Toptan Ev Tekstili Denizli & Masa Örtüsü',
   },
 ];
 
 const COL_3_LINKS = [
   { href: '/denizli-tekstil-toptancilari.html', label: 'Denizli Tekstil Toptancıları (Akçeşme)' },
-  { href: '/denizli-toptan-havlu-fiyatlari-2026.html', label: '2026 Denizli Toptan Havlu Fiyatları' },
+  { href: '/denizli-toptan-havlu-fiyatlari-2026.html', label: '2026 Denizli Havlu Bornoz Fiyatları' },
   {
     href: '/denizlide-ucuz-havlu-bornoz-nereden-alinir.html',
     label: 'Denizli’de Ucuz Havlu & Bornoz Alımı',

@@ -189,8 +189,8 @@ const DIRECTORY_GROUPS: DirectoryGroup[] = [
       },
       {
         href: '/denizli-toptan-bornoz.html',
-        title: 'Denizli Toptan Bornoz',
-        meta: 'S–XXL şal yaka & kimono modeller',
+        title: 'Denizli Toptan Bornoz & Bornoz Takımı',
+        meta: 'S–XXL şal yaka, kimono & 6–14 parça setler',
       },
       {
         href: '/denizli-cocuk-bornozu-toptan.html',
@@ -204,8 +204,8 @@ const DIRECTORY_GROUPS: DirectoryGroup[] = [
       },
       {
         href: '/denizli-kiloluk-stok-havlu.html',
-        title: 'İhracat Fazlası Kiloluk Havlu',
-        meta: 'Tartı bazlı stok & fırsat partileri',
+        title: 'Denizli Kilo ile Havlu & Stok',
+        meta: 'Tartı bazlı 1A, 2. & 3. kalite partiler',
       },
     ],
   },
@@ -235,8 +235,8 @@ const DIRECTORY_GROUPS: DirectoryGroup[] = [
       },
       {
         href: '/denizli-nevresim-takimi-carsaf.html',
-        title: 'Nevresim Takımı & Lastikli Çarşaf',
-        meta: 'Pamuk saten & ranforce koleksiyon',
+        title: 'Nevresim Takımı, Çarşaf & Kumaş',
+        meta: '240 cm saten, akfil, ranforce & 30 cm fitted',
       },
       {
         href: '/denizli-banyo-paspasi-sivi-gecirmez-alez.html',
@@ -261,8 +261,8 @@ const DIRECTORY_GROUPS: DirectoryGroup[] = [
     items: [
       {
         href: '/denizli-toptan-havlu-fiyatlari-2026.html',
-        title: '2026 Toptan Havlu & Bornoz Fiyatları',
-        meta: 'Kalite ve gramaja göre güncel rehber',
+        title: '2026 Denizli Havlu Bornoz Fiyatları',
+        meta: 'Kalite, gramaj ve depo TL fiyat rehberi',
       },
       {
         href: '/50x90-70x140-havlu-gsm-rehberi.html',
@@ -286,8 +286,8 @@ const DIRECTORY_GROUPS: DirectoryGroup[] = [
       },
       {
         href: '/denizli-ev-tekstili-masa-ortusu.html',
-        title: 'Ev Tekstili & Masa Örtüsü',
-        meta: 'Leke tutmaz seri • toptan & perakende',
+        title: 'Toptan Ev Tekstili Denizli & Masa Örtüsü',
+        meta: 'Leke tutmaz seri, çeyiz & koruyucular',
       },
     ],
   },

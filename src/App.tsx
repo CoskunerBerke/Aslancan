@@ -12,7 +12,7 @@ import MobileQuickBar from './components/MobileQuickBar';
 import { Language, LocalizedText } from './data/productsData';
 
 const PAGE_TITLES: LocalizedText = {
-  tr: 'Denizli Toptan Havlu & Bornoz | Aslancan Tekstil',
+  tr: 'Denizli Toptan Ev Tekstili, Havlu & Bornoz | Aslancan',
   en: 'Denizli Wholesale Towels & Bathrobes | Aslancan Textile',
   de: 'Denizli Großhandel Handtücher & Bademäntel | Aslancan Textil',
   bg: 'Денизли Кърпи и Халати на Едро | Асланджан Текстил',

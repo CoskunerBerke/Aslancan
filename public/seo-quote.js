@@ -7,7 +7,9 @@
     { href: '/kuafor-berber-spor-salonu-havlusu.html', label: 'Spor Havlusu' },
     { href: '/denizli-ev-havlusu-toptan.html', label: 'Ev Havlusu' },
     { href: '/denizli-nevresim-takimi-carsaf.html', label: 'Nevresim' },
+    { href: '/denizli-ev-tekstili-masa-ortusu.html', label: 'Ev Tekstili' },
     { href: '/denizli-sivi-gecirmez-alez-toptan.html', label: 'Alez' },
+    { href: '/denizli-toptan-havlu-fiyatlari-2026.html', label: '2026 Fiyatlar' },
     { href: '/denizli-tekstil-toptancilari.html', label: 'Toptancılar' }
   ];
 
