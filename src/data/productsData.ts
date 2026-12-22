@@ -201,12 +201,13 @@ export const productGroups: ProductGroupItem[] = [
       bg: 'Колекция халати за баня (Възрастни и деца • 1, 2, 3 качество)',
     },
     desc: {
-      tr: 'Bornoz satan mağazalar, toptancılar, işletmeler, spa merkezleri ve oteller için %100 Denizli pamuğundan üretilen 1. kalite, 2. kalite ve 3. kalite yetişkin büyük bornozlar ve çocuk bornozları.',
-      en: '100% Denizli cotton bathrobes in 1st, 2nd, and 3rd quality grades across all adult sizes (S to XXL) and children’s age groups for stores, wholesalers, and businesses.',
-      de: 'Bademäntel aus 100 % Denizli-Baumwolle in 1., 2. und 3. Qualität in allen Erwachsenengrößen (S bis XXL) sowie Kinderbademäntel für Händler und Betriebe.',
-      bg: 'Халати от 100% памук от Денизли в 1-во, 2-ро и 3-то качество във всички размери за възрастни (S до XXL) и детски халати за магазини и търговци.',
+      tr: 'Bornoz satan mağazalar, toptancılar, işletmeler, spa merkezleri ve oteller için 1. kalite, 2. kalite ve 3. kalite yetişkin bornozlar, kutulu aile bornoz setleri ve çocuk bornozları.',
+      en: 'Adult bathrobes, boxed family bathrobe sets, and kids’ bathrobes in 1st, 2nd, and 3rd quality grades for stores, wholesalers, businesses, spas, and hotels.',
+      de: 'Bademäntel für Erwachsene, Bademantel-Sets für Familien in Geschenkboxen und Kinderbademäntel in 1., 2. und 3. Qualität für Handel, Gewerbe, Spa und Hotels.',
+      bg: 'Халати за възрастни, семейни комплекти халати в кутия и детски халати в 1-во, 2-ро и 3-то качество за магазини, търговци, бизнеси, СПА и хотели.',
     },
-    image: '/images/bornoz-grubu.jpg',
+    image: '/images/bornoz-vitrin.jpg',
+    images: ['/images/bornoz-vitrin.jpg', '/images/bornoz-aile-seti.jpg', '/images/bornoz-grubu.jpg'],
     subItems: [
       {
         label: {
@@ -216,10 +217,10 @@ export const productGroups: ProductGroupItem[] = [
           bg: 'Халат за възрастни — S / M (1, 2, 3 качество)',
         },
         spec: {
-          tr: '%100 Denizli Pamuğu • Bukle / Kadife',
-          en: '100% Denizli Cotton • Terry / Velour',
-          de: '100 % Denizli-Baumwolle • Frottee',
-          bg: '100% Памук Денизли • Хавлия',
+          tr: 'Şal Yaka, Kapüşonlu & Kimono',
+          en: 'Shawl Collar, Hooded & Kimono',
+          de: 'Schalkragen, Kapuze & Kimono',
+          bg: 'Шал яка, качулка и кимоно',
         },
       },
       {
@@ -238,16 +239,16 @@ export const productGroups: ProductGroupItem[] = [
       },
       {
         label: {
-          tr: 'Yetişkin Büyük Bornoz — XXL Battal Beden',
-          en: 'Adult Bathrobe — XXL Plus Size',
-          de: 'Erwachsenen-Bademantel — Übergröße XXL',
-          bg: 'Халат за възрастни — Голям размер XXL',
+          tr: 'Kutulu Aile Bornoz Seti — 6 Parça Riamond Collection',
+          en: 'Boxed Family Bathrobe Set — 6-Piece Riamond Collection',
+          de: 'Bademantel-Set für Familien in Geschenkbox — 6-teilig Riamond Collection',
+          bg: 'Семеен комплект халати в кутия — 6 части Riamond Collection',
         },
         spec: {
-          tr: 'Yüksek Emici • Ağır Gramaj',
-          en: 'High Absorbency • Heavyweight',
-          de: 'Hohe Saugkraft • Schwer',
-          bg: 'Висока попиваемост • Плътен',
+          tr: 'Yetişkin Bornoz + Havlu Seti',
+          en: 'Adult Bathrobe + Towel Set',
+          de: 'Bademantel- & Handtuch-Set für Erwachsene',
+          bg: 'Комплект халати и кърпи за възрастни',
         },
       },
       {
@@ -365,25 +366,25 @@ export const productGroups: ProductGroupItem[] = [
       bg: 'Постелки за баня и непромокаеми протектори за матраци',
     },
     desc: {
-      tr: 'Yüksek gramajlı ayak izi desenli Yunan bordürlü %100 pamuk banyo paspasları ve nefes alabilen membran kaplamalı sıvı geçirmez yatak koruyucu alezlerde 1. 2. 3. kalite toptan/perakende satış.',
-      en: 'Heavyweight Greek-border footprint cotton bath mats and breathable membrane-coated waterproof mattress protectors in 1st, 2nd, and 3rd quality grades.',
-      de: 'Schwere Baumwoll-Badematten mit Fußabdruck- und Mäander-Bordüre sowie atmungsaktive, wasserdichte Membran-Matratzenschoner in 1., 2. und 3. Qualität.',
-      bg: 'Плътни памучни постелки за баня с гръцки бордюр и дишащи непромокаеми протектори за матраци с мембрана в 1-во, 2-ро и 3-то качество.',
+      tr: 'Otel ve ev kullanımı için ayak izli %100 pamuk banyo paspasları ile nefes alan membranlı sıvı geçirmez yatak alezlerinde toptan ve perakende seçenekleri.',
+      en: 'Footprint 100% cotton bath mats for hotel and home use, plus breathable membrane waterproof mattress protectors for wholesale and retail supply.',
+      de: 'Badematten mit Fußmotiv aus 100 % Baumwolle für Hotel und Zuhause sowie atmungsaktive, wasserdichte Membran-Matratzenschoner für Groß- und Einzelhandel.',
+      bg: '100% памучни постелки за баня със стъпки за хотел и дом, както и дишащи непромокаеми протектори за матраци с мембрана за търговия на едро и дребно.',
     },
     image: '/images/otel-paspas.jpg',
     subItems: [
       {
         label: {
-          tr: '50x70 cm Ayak İzli Yunan Bordürlü Banyo Paspası',
-          en: '50x70 cm Greek-Border Footprint Bath Mat',
-          de: '50x70 cm Badematte mit Fußmotiv & Mäander-Bordüre',
-          bg: '50x70 см Постелка за баня със стъпки и гръцки бордюр',
+          tr: '50x70 cm Ayak İzli Banyo Paspası',
+          en: '50x70 cm Footprint Bath Mat',
+          de: '50x70 cm Badematte mit Fußmotiv',
+          bg: '50x70 см Постелка за баня със стъпки',
         },
         spec: {
-          tr: '1. 2. 3. Kalite • Ağır Gramaj',
-          en: '1st, 2nd, 3rd Grade • Heavyweight',
-          de: '1. 2. 3. Wahl • Schwere Grammatur',
-          bg: '1, 2, 3 качество • Висок грамаж',
+          tr: '%100 Pamuk • Otel & Ev Tipi',
+          en: '100% Cotton • Hotel & Home',
+          de: '100 % Baumwolle • Hotel & Heim',
+          bg: '100% Памук • Хотел и дом',
         },
       },
       {

@@ -195,7 +195,7 @@ const DIRECTORY_GROUPS: DirectoryGroup[] = [
       {
         href: '/denizli-cocuk-bornozu-toptan.html',
         title: 'Toptan Çocuk Bornozu',
-        meta: '2–14 yaş %100 pamuk bukle',
+        meta: '2–14 yaş kapüşonlu & şal yaka',
       },
       {
         href: '/denizli-hamam-spa-plaj-havlusu.html',
@@ -241,7 +241,7 @@ const DIRECTORY_GROUPS: DirectoryGroup[] = [
       {
         href: '/denizli-banyo-paspasi-sivi-gecirmez-alez.html',
         title: '50×70 Ayak İzli Paspas & Alez',
-        meta: 'Ağır gramaj otel & ev paspasları',
+        meta: 'Otel & ev tipi %100 pamuk paspaslar',
       },
       {
         href: '/denizli-sivi-gecirmez-alez-toptan.html',
@@ -431,7 +431,9 @@ const ProductTiltCard: React.FC<ProductTiltCardProps> = ({
                   alt={product.title[lang]}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                  className={`w-full h-full object-cover ${
+                    currentImgSrc.includes('bornoz-vitrin') ? 'object-top' : 'object-center'
+                  } group-hover:scale-105 transition-transform duration-700`}
                 />
               </div>
             )}

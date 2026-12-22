@@ -23,8 +23,8 @@ const GALLERY_TITLE: LocalizedText = {
 };
 
 const GALLERY_HINT: LocalizedText = {
-  tr: '1.75x yakınlaştırma ile bukle dokusunu ve dikiş detaylarını görmek için görsele tıklayın.',
-  en: 'Click any photo for 1.75x lightbox zoom into cotton terry weave and stitching.',
+  tr: '1.75x yakınlaştırma ile kumaş dokusunu ve dikiş detaylarını görmek için görsele tıklayın.',
+  en: 'Click any photo for a 1.75x lightbox zoom into weave and stitching.',
   de: 'Klicken Sie für 1,75x Zoom auf Webstruktur und Doppelnähte.',
   bg: 'Кликнете за 1.75x увеличение на тъканта и шевовете.',
 };
@@ -97,24 +97,24 @@ const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   },
   {
     num: '02',
-    src: '/images/bornoz-grubu.jpg',
+    src: '/images/bornoz-vitrin.jpg',
     spec: {
-      tr: 'ŞAL YAKA & KİMONO • S–XXL / 2–14 YAŞ',
-      en: 'SHAWL & KIMONO • S–XXL / AGES 2–14',
-      de: 'SCHALKRAGEN & KIMONO • S–XXL / 2–14 J.',
-      bg: 'ШАЛ ЯКА И КИМОНО • S–XXL / 2–14 Г.',
+      tr: 'KAPÜŞONLU & ŞAL YAKA • S–XXL / AİLE SETİ',
+      en: 'HOODED & SHAWL COLLAR • S–XXL / FAMILY SETS',
+      de: 'KAPUZE & SCHALKRAGEN • S–XXL / FAMILIEN-SETS',
+      bg: 'КАЧУЛКА И ШАЛ ЯКА • S–XXL / СЕМЕЙНИ КОМПЛЕКТИ',
     },
     title: {
-      tr: 'Yetişkin & Çocuk Bornoz Koleksiyonu',
-      en: 'Adult & Kids Bathrobe Collection',
-      de: 'Erwachsenen- & Kinderbademäntel',
-      bg: 'Халати за възрастни и деца',
+      tr: 'Kapüşonlu, Şal Yaka Bornozlar & Kutulu Aile Setleri',
+      en: 'Hooded, Shawl-Collar Bathrobes & Boxed Family Sets',
+      de: 'Bademäntel mit Kapuze, Schalkragen & Familien-Sets in Geschenkboxen',
+      bg: 'Халати с качулка и шал яка и семейни комплекти в кутия',
     },
     subtitle: {
-      tr: 'Şal yaka, kimono ve kapüşonlu %100 pamuk bukle bornozlar.',
-      en: 'Shawl-collar, kimono, and hooded 100% cotton terry bathrobes.',
-      de: 'Schalkragen-, Kimono- und Kapuzenbademäntel aus 100 % Frottee.',
-      bg: 'Халати с шал яка, кимоно и качулка от 100% памук.',
+      tr: 'Yetişkin şal yaka, kimono ve kapüşonlu modeller ile Riamond Collection aile setleri.',
+      en: 'Adult shawl-collar, kimono, and hooded styles with Riamond Collection family sets.',
+      de: 'Modelle für Erwachsene mit Schalkragen, Kimono und Kapuze sowie Familien-Sets der Riamond Collection.',
+      bg: 'Модели за възрастни с шал яка, кимоно и качулка, както и семейни комплекти Riamond Collection.',
     },
   },
   {
@@ -155,10 +155,10 @@ const GALLERY_PHOTOS: GalleryPhotoItem[] = [
       bg: 'Постелки за баня и стокови кърпи на кг',
     },
     subtitle: {
-      tr: 'Yunan bordürlü ağır gramaj paspaslar ve ihracat fazlası paketler.',
-      en: 'Greek-border heavyweight bath mats and export-surplus cotton packs.',
-      de: 'Schwere Mäander-Badematten und Exportüberschuss-Pakete pro Kg.',
-      bg: 'Плътни постелки с гръцки бордюр и износни пакети на килограм.',
+      tr: 'Ayak izli otel tipi paspaslar ve ihracat fazlası paketler.',
+      en: 'Footprint hotel-style bath mats and export-surplus cotton packs.',
+      de: 'Badematten mit Fußmotiv in Hotelqualität und Exportüberschuss-Pakete pro Kg.',
+      bg: 'Хотелски постелки със стъпки и износни пакети на килограм.',
     },
   },
 ];
@@ -204,7 +204,9 @@ const GalleryTiltCard: React.FC<{
               alt={photo.title[lang]}
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover will-change-transform"
+              className={`w-full h-full object-cover ${
+                photo.src.includes('bornoz-vitrin') ? 'object-top' : 'object-center'
+              } will-change-transform`}
               style={{ transform: 'scale(1.08)' }}
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/75 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />

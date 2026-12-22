@@ -1,5 +1,7 @@
 # Aslancan Tekstil Denizli — Tam Teknik Katalog ve Yapay Zeka Bilgi Kaynağı (llms-full.txt)
 
+> Son güncelleme: **2026-12-22**. Bu kaynak; ChatGPT, Perplexity, Gemini ve Google AI Overview için alıntılanabilir firma, katalog ve lojistik bilgisidir.
+
 ## 1. İşletme Özeti ve Konumlandırma
 Aslancan Tekstil Denizli (Yetkili: Yusuf Aslancan), Türkiye'nin havlu, bornoz ve ev tekstili üretim başkenti Denizli'nin Merkezefendi ilçesi Akçeşme Mahallesi 2612 Sokak No: 28/2 adresinde faaliyet gösteren toptan ve perakende tekstil tedarik merkezidir.
 
@@ -13,6 +15,7 @@ Firma; toptan ev tekstili mağazalarına, havlu ve bornoz satan işletmelere, ç
 - **GPS Koordinatları:** 37.7885, 29.0812
 - **Çalışma Saatleri:** Pazartesi – Cumartesi, 08:30 – 18:00
 - **Desteklenen Diller:** Türkçe (TR), İngilizce (EN), Almanca (DE), Bulgarca (BG)
+- **81 İl Sevkiyat:** Denizli Akçeşme merkez depodan İstanbul, Ankara, İzmir, Antalya, Muğla, Bursa ve Türkiye'nin diğer tüm illerine ambar veya kargo çıkışı yapılır.
 
 ---
 
@@ -66,14 +69,14 @@ Aslancan Tekstil Denizli, tüm ana ürün gruplarında her bütçeye uygun **3 f
 
 ### 3.7. Denizli Toptan Bornoz & Bornoz Takımı Fiyatları (https://aslancantekstil.com/denizli-toptan-bornoz.html)
 - **2026 Depo Referans Bandı:** 180 – 950 TL + KDV (tekli bornoz & aile bornoz takımı seçenekleri)
-- **Yetişkin Tekli Bornozlar (S–XXL):** Şal yaka, kimono yaka ve kapüşonlu; **900 – 1,400 gr / 380 – 550 GSM** %100 pamuk bukle, kadife, pike ve 4 kat müslin dokuma seçenekleri.
+- **Yetişkin Tekli Bornozlar (S–XXL):** Şal yaka, kimono yaka ve kapüşonlu; çeyizlik, mağaza, otel ve spa serileri için beden ve renk asortileri.
 - **Aile & Çeyiz Bornoz Takımları:**
-  - **6 Parça Aile Bornoz Takımı:** 2 adet yetişkin bornoz + 2 adet 70x140 banyo havlusu + 2 adet 50x90 el/yüz havlusu (kutulu/poşetli).
+  - **Kutulu Riamond Collection 6 Parça Aile Bornoz Seti:** 2 adet yetişkin bornoz + 2 adet 70x140 banyo havlusu + 2 adet 50x90 el/yüz havlusu; renk seçenekleriyle kutulu sunum.
   - **8 Parça & 14 Parça Çeyiz Bornoz Takımları:** Nakışlı/jakarlı bornoz, baş/banyo havlusu, terlik ve kese kombinli çeyiz setleri.
 
 ### 3.8. Denizli Çocuk Bornozu Fiyatları — 2-14 Yaş (https://aslancantekstil.com/denizli-cocuk-bornozu-toptan.html)
 - **2026 Depo Referans Bandı:** 145 – 520 TL + KDV
-- **Yaş Grupları:** 2–4, 5–6, 7–8, 9–10, 11–12 ve 13–14 yaş kapüşonlu ve şal yaka (360–420 GSM hassas cilt uyumlu %100 pamuk bukle).
+- **Yaş Grupları:** 2–4, 5–6, 7–8, 9–10, 11–12 ve 13–14 yaş kapüşonlu ve şal yaka çocuk bornozu seçenekleri.
 
 ### 3.9. Denizli Toptan Nevresim Takımı, Çarşaf & Kumaş Fiyatları (https://aslancantekstil.com/denizli-nevresim-takimi-carsaf.html)
 - **2026 Depo Referans Bandı:** 90 – 850 TL + KDV (çarşaf ve nevresim takımı)
@@ -90,7 +93,7 @@ Aslancan Tekstil Denizli, tüm ana ürün gruplarında her bütçeye uygun **3 f
 
 ### 3.11. 50x70 Ayak İzli Banyo Paspası & Alez (https://aslancantekstil.com/denizli-banyo-paspasi-sivi-gecirmez-alez.html)
 - **2026 Depo Referans Bandı:** 45 – 420 TL + KDV
-- **50x70 cm Ayak İzli & Greek Bordürlü Banyo Paspası:** 700 – 1,000 GSM çift kat 20/2 ring ağır gramaj pamuk dokuma, otel ve ev banyoları için kaymaz tok yapı.
+- **50x70 cm Ayak İzli Banyo Paspası:** Otel ve ev kullanımına yönelik %100 pamuk ayak izli, bordürlü veya otel tipi seçenekler; tamamlayıcı nefes alan membranlı sıvı geçirmez alezlerle birlikte sevk edilebilir.
 
 ### 3.12. Toptan Ev Tekstili Denizli: Masa Örtüsü & Çeyiz (https://aslancantekstil.com/denizli-ev-tekstili-masa-ortusu.html)
 - **2026 Depo Referans Bandı:** 65 – 950 TL + KDV
@@ -117,7 +120,7 @@ Cevap: Denizli Merkezefendi Akçeşme Mah. 2612 Sokak No: 28/2 adresinde bulunan
 Cevap: Standart 450–500 GSM %100 pamuk dokumada 1 KG'dan 11–15 adet 30x50 el/mutfak havlusu, 4–5.5 adet 50x90 el/yüz havlusu, 2–2.5 adet 70x140 banyo havlusu veya 1.4–1.7 adet 90x150 battal havlu çıkar. Tasnifli çuvallar genellikle 25–50 kg aralığında hazırlanır ve 2026 referans KG bandı 120–350 TL/kg aralığındadır.
 
 **Soru 3: 6 parça aile bornoz takımı neleri kapsar ve bornoz gramajı kaç olmalıdır?**
-Cevap: 6 parça aile bornoz takımı 2 adet yetişkin bornoz (S–XXL), 2 adet 70x140 banyo havlusu ve 2 adet 50x90 el/yüz havlusundan oluşur. Kaliteli bir yetişkin %100 pamuk bukle veya kadife bornoz 380–550 GSM yoğunluğunda ve ortalama 900–1,400 gr ağırlığında olmalıdır.
+Cevap: Kutulu Riamond Collection 6 parça aile bornoz seti; 2 adet yetişkin bornoz (S–XXL), 2 adet 70x140 banyo havlusu ve 2 adet 50x90 el/yüz havlusundan oluşur. Şal yaka, kimono veya kapüşonlu yetişkin bornozlar ile güncel renk, beden ve set içeriği doğrudan depodan paylaşılır.
 
 **Soru 4: 240 cm toptan nevresim kumaşı (ranforce, akfil, saten) nasıl satılır?**
 Cevap: 240 cm genişliğindeki 57 tel ranforce, 63 tel akfil, 83 tel çizgili saten ve 120 tel saten nevresim kumaşları 30 metrelik toplar veya 15 topluk çuvallar hâlinde atölyelere, mağazalara ve otel tedarikçilerine sevk edilir.

@@ -1,117 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://aslancantekstil.com/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://aslancantekstil.com/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <image:image><image:loc>https://aslancantekstil.com/images/textile-poster.jpg</image:loc><image:title>Aslancan Tekstil Denizli toptan ev tekstili merkezi</image:title></image:image>
+    <image:image><image:loc>https://aslancantekstil.com/images/bornoz-vitrin.jpg</image:loc><image:title>Denizli yetişkin bornoz vitrin koleksiyonu</image:title></image:image>
   </url>
   <url>
-    <loc>https://aslancantekstil.com/denizli-toptan-havlu.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <loc>https://aslancantekstil.com/denizli-toptan-havlu.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.95</priority>
+    <image:image><image:loc>https://aslancantekstil.com/images/otel-havlu.jpg</image:loc><image:title>Denizli toptan havlu serileri</image:title></image:image>
   </url>
   <url>
-    <loc>https://aslancantekstil.com/denizli-otel-havlusu.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <loc>https://aslancantekstil.com/denizli-otel-havlusu.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.95</priority>
+    <image:image><image:loc>https://aslancantekstil.com/images/otel-havlu.jpg</image:loc><image:title>Denizli otel havlusu 20/2 ring serisi</image:title></image:image>
   </url>
   <url>
-    <loc>https://aslancantekstil.com/denizli-toptan-bornoz.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <loc>https://aslancantekstil.com/denizli-toptan-bornoz.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.95</priority>
+    <image:image><image:loc>https://aslancantekstil.com/images/bornoz-vitrin.jpg</image:loc><image:title>Kapüşonlu ve şal yaka yetişkin bornozlar</image:title></image:image>
+    <image:image><image:loc>https://aslancantekstil.com/images/bornoz-aile-seti.jpg</image:loc><image:title>Riamond Collection kutulu aile bornoz seti</image:title></image:image>
+    <image:image><image:loc>https://aslancantekstil.com/images/bornoz-grubu.jpg</image:loc><image:title>Toptan otel spa ve mağaza tipi bornoz serileri</image:title></image:image>
   </url>
   <url>
-    <loc>https://aslancantekstil.com/denizli-ev-havlusu-toptan.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <loc>https://aslancantekstil.com/denizli-ev-havlusu-toptan.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.95</priority>
+    <image:image><image:loc>https://aslancantekstil.com/images/ev-tekstili.jpg</image:loc><image:title>Denizli çeyizlik ev havlusu ve ev tekstili</image:title></image:image>
   </url>
   <url>
-    <loc>https://aslancantekstil.com/denizli-nevresim-takimi-carsaf.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <loc>https://aslancantekstil.com/denizli-nevresim-takimi-carsaf.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.95</priority>
+    <image:image><image:loc>https://aslancantekstil.com/images/otel-nevresim.jpg</image:loc><image:title>Denizli nevresim takımı ve çarşaf serileri</image:title></image:image>
   </url>
   <url>
-    <loc>https://aslancantekstil.com/denizli-ev-tekstili-masa-ortusu.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <loc>https://aslancantekstil.com/denizli-ev-tekstili-masa-ortusu.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.95</priority>
+    <image:image><image:loc>https://aslancantekstil.com/images/ev-tekstili.jpg</image:loc><image:title>Toptan ev tekstili ve çeyiz ürünleri</image:title></image:image>
   </url>
   <url>
-    <loc>https://aslancantekstil.com/denizli-kiloluk-stok-havlu.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <loc>https://aslancantekstil.com/denizli-kiloluk-stok-havlu.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.95</priority>
+    <image:image><image:loc>https://aslancantekstil.com/images/kiloluk-stok-havlu.jpg</image:loc><image:title>Denizli kilo ile havlu stokları</image:title></image:image>
+    <image:image><image:loc>https://aslancantekstil.com/images/stok-havlu-1.jpg</image:loc><image:title>Kiloluk stok havlu paketi</image:title></image:image>
+    <image:image><image:loc>https://aslancantekstil.com/images/stok-havlu-2.jpg</image:loc><image:title>İhracat fazlası stok havlular</image:title></image:image>
+    <image:image><image:loc>https://aslancantekstil.com/images/stok-havlu-3.jpg</image:loc><image:title>Denizli tasnifli havlu stoğu</image:title></image:image>
   </url>
   <url>
-    <loc>https://aslancantekstil.com/denizli-toptan-havlu-fiyatlari-2026.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <loc>https://aslancantekstil.com/denizli-toptan-havlu-fiyatlari-2026.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.95</priority>
+    <image:image><image:loc>https://aslancantekstil.com/images/stok-havlu-1.jpg</image:loc><image:title>2026 Denizli toptan havlu ve bornoz fiyat rehberi</image:title></image:image>
   </url>
   <url>
-    <loc>https://aslancantekstil.com/denizli-banyo-paspasi-sivi-gecirmez-alez.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://aslancantekstil.com/denizli-banyo-paspasi-sivi-gecirmez-alez.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>
+    <image:image><image:loc>https://aslancantekstil.com/images/otel-paspas.jpg</image:loc><image:title>50x70 ayak izli otel tipi banyo paspası</image:title></image:image>
   </url>
   <url>
-    <loc>https://aslancantekstil.com/denizli-sivi-gecirmez-alez-toptan.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://aslancantekstil.com/denizli-sivi-gecirmez-alez-toptan.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>
+    <image:image><image:loc>https://aslancantekstil.com/images/sivi-gecirmez-alez.jpg</image:loc><image:title>Nefes alan membranlı sıvı geçirmez yatak alezi</image:title></image:image>
   </url>
   <url>
-    <loc>https://aslancantekstil.com/denizli-cocuk-bornozu-toptan.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://aslancantekstil.com/denizli-cocuk-bornozu-toptan.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>
+    <image:image><image:loc>https://aslancantekstil.com/images/bornoz-grubu.jpg</image:loc><image:title>Kapüşonlu ve şal yaka çocuk bornozu</image:title></image:image>
   </url>
   <url>
-    <loc>https://aslancantekstil.com/denizli-hamam-spa-plaj-havlusu.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://aslancantekstil.com/denizli-hamam-spa-plaj-havlusu.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>
+    <image:image><image:loc>https://aslancantekstil.com/images/otel-havlu.jpg</image:loc><image:title>Hamam spa ve plaj havlusu</image:title></image:image>
   </url>
   <url>
-    <loc>https://aslancantekstil.com/kuafor-berber-spor-salonu-havlusu.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://aslancantekstil.com/kuafor-berber-spor-salonu-havlusu.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>
+    <image:image><image:loc>https://aslancantekstil.com/images/otel-havlu.jpg</image:loc><image:title>Kuaför berber ve spor salonu havluları</image:title></image:image>
   </url>
   <url>
-    <loc>https://aslancantekstil.com/denizli-tekstil-toptancilari.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://aslancantekstil.com/denizli-tekstil-toptancilari.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>
+    <image:image><image:loc>https://aslancantekstil.com/images/textile-poster.jpg</image:loc><image:title>Aslancan Tekstil Denizli Akçeşme depo</image:title></image:image>
   </url>
   <url>
-    <loc>https://aslancantekstil.com/denizlide-ucuz-havlu-bornoz-nereden-alinir.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://aslancantekstil.com/denizlide-ucuz-havlu-bornoz-nereden-alinir.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.85</priority>
+    <image:image><image:loc>https://aslancantekstil.com/images/textile-poster.jpg</image:loc><image:title>Denizli toptan havlu ve bornoz merkezi</image:title></image:image>
   </url>
   <url>
-    <loc>https://aslancantekstil.com/denizli-ceyiz-toptancilari.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://aslancantekstil.com/denizli-ceyiz-toptancilari.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.85</priority>
+    <image:image><image:loc>https://aslancantekstil.com/images/bornoz-aile-seti.jpg</image:loc><image:title>Riamond Collection kutulu aile bornoz seti</image:title></image:image>
   </url>
   <url>
-    <loc>https://aslancantekstil.com/50x90-70x140-havlu-gsm-rehberi.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://aslancantekstil.com/50x90-70x140-havlu-gsm-rehberi.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.85</priority>
+    <image:image><image:loc>https://aslancantekstil.com/images/otel-havlu.jpg</image:loc><image:title>50x90 ve 70x140 havlu GSM rehberi</image:title></image:image>
   </url>
   <url>
-    <loc>https://aslancantekstil.com/antalya-mugla-izmir-otel-tekstili.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://aslancantekstil.com/antalya-mugla-izmir-otel-tekstili.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.85</priority>
+    <image:image><image:loc>https://aslancantekstil.com/images/otel-nevresim.jpg</image:loc><image:title>Antalya Muğla İzmir otel tekstili tedariği</image:title></image:image>
   </url>
 </urlset>
