@@ -61,11 +61,11 @@ const ZOOM_SINGLE: LocalizedText = {
   bg: 'Увеличи',
 };
 
-const ZOOM_MULTI: LocalizedText = {
-  tr: '3 Görsel',
-  en: '3 Photos',
-  de: '3 Fotos',
-  bg: '3 снимки',
+const ZOOM_MULTI_UNIT: LocalizedText = {
+  tr: 'Görsel',
+  en: 'Photos',
+  de: 'Fotos',
+  bg: 'снимки',
 };
 
 const MODAL_CTA: LocalizedText = {
@@ -110,6 +110,12 @@ const PRODUCT_GUIDE_URLS: Record<
   'stok-kiloluk-havlular': {
     href: '/denizli-kiloluk-stok-havlu.html',
     label: 'Kiloluk Havlu',
+    extraHref: '/denizli-toptan-havlu-fiyatlari-2026.html',
+    extraLabel: '2026 Fiyatları',
+  },
+  'stok-kiloluk-3-kalite': {
+    href: '/denizli-kiloluk-stok-havlu.html',
+    label: '3. Kalite Kiloluk',
     extraHref: '/denizli-toptan-havlu-fiyatlari-2026.html',
     extraLabel: '2026 Fiyatları',
   },
@@ -384,9 +390,9 @@ const ProductTiltCard: React.FC<ProductTiltCardProps> = ({
         {/* Framed Warm-Stone Studio Photography Matte (16:10) */}
         <div className="p-2 bg-[#FAF8F5] border-b border-zinc-200/90">
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#09090B]">
-            {product.id === 'stok-kiloluk-havlular' && gallery.length === 3 ? (
+            {product.id === 'stok-kiloluk-havlular' && gallery.length >= 3 ? (
               <div className="w-full h-full grid grid-cols-3 gap-1 bg-zinc-950">
-                {gallery.map((imgUrl, gIdx) => (
+                {gallery.slice(0, 3).map((imgUrl, gIdx) => (
                   <div
                     key={imgUrl}
                     onClick={() => onOpenLightbox(gIdx)}
@@ -400,7 +406,7 @@ const ProductTiltCard: React.FC<ProductTiltCardProps> = ({
                       className="w-full h-full object-cover object-center group-hover/tile:scale-110 transition-transform duration-700"
                     />
                     <div className="tabular-nums-editorial absolute top-2 left-2 bg-zinc-950/80 text-[#E5C99B] text-[10px] font-bold px-1.5 py-0.5 rounded border border-white/15">
-                      {gIdx + 1}/3
+                      {gIdx + 1}/{gallery.length}
                     </div>
                   </div>
                 ))}
@@ -472,7 +478,11 @@ const ProductTiltCard: React.FC<ProductTiltCardProps> = ({
                 className="pointer-events-auto inline-flex items-center gap-1 text-[11px] font-medium bg-zinc-950/85 backdrop-blur-sm px-2.5 py-1 rounded border border-white/15 hover:border-[#D4AF7A]"
               >
                 <ZoomIn className="w-3.5 h-3.5 text-[#D4AF7A]" />
-                <span>{gallery.length > 1 ? ZOOM_MULTI[lang] : ZOOM_SINGLE[lang]}</span>
+                <span>
+                  {gallery.length > 1
+                    ? `${gallery.length} ${ZOOM_MULTI_UNIT[lang]}`
+                    : ZOOM_SINGLE[lang]}
+                </span>
               </button>
             </div>
           </div>
@@ -793,13 +803,13 @@ const Services: React.FC<ServicesProps> = ({ lang, onSelectProductForContact }) 
                   </div>
 
                   {modalImages.length > 1 && (
-                    <div className="bg-zinc-900 px-6 py-3 flex items-center justify-center gap-3 border-t border-white/10">
+                    <div className="bg-zinc-900 px-6 py-3 flex items-center justify-center flex-wrap gap-2.5 border-t border-white/10">
                       {modalImages.map((mSrc, mIdx) => (
                         <button
                           key={mSrc}
                           type="button"
                           onClick={() => setPreviewImgIdx(mIdx)}
-                          className={`w-16 h-12 rounded-lg overflow-hidden border-2 transition-all ${
+                          className={`w-14 h-11 rounded-lg overflow-hidden border-2 transition-all ${
                             previewImgIdx === mIdx
                               ? 'border-[#D4AF7A] scale-105'
                               : 'border-white/20 opacity-60 hover:opacity-100'

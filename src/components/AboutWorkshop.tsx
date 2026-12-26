@@ -1,5 +1,5 @@
-import React, { useCallback } from 'react';
-import { ArrowRight } from 'lucide-react';
+import React, { useCallback, useState, useEffect } from 'react';
+import { ArrowRight, X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
 import { Language, LocalizedText } from '../data/productsData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useTiltSpotlight, useScrollScrub } from '../hooks/useKineticEffects';
@@ -56,6 +56,7 @@ interface InteractivePillarItem {
   title: LocalizedText;
   desc: LocalizedText;
   spec: LocalizedText;
+  photos?: string[];
 }
 
 const SHOWCASE_CARDS: InteractivePillarItem[] = [
@@ -110,16 +111,16 @@ const SHOWCASE_CARDS: InteractivePillarItem[] = [
     variant: 'light',
     icon: ShieldDrop3D,
     title: {
-      tr: '3. Kalite & İhracat Fazlası Kiloluk',
-      en: '3rd Quality & Per-Kg Export Surplus',
-      de: '3. Qualität & Export-Kiloware',
-      bg: '3-то качество и стока на кг',
+      tr: '3. Kalite Kiloluk Havlu',
+      en: '3rd Quality Per-Kg Towels',
+      de: '3. Qualität Kiloware-Handtücher',
+      bg: '3-то качество кърпи на кг',
     },
     desc: {
-      tr: 'Kampanya reyonları, pazarlar ve toplu alımlar için tartı bazlı paketli stok havlular.',
-      en: 'Weight-priced sorted export-surplus cotton packs built for high-turnover promotions.',
-      de: 'Nach Gewicht kalkulierte Exportposten für Aktionsflächen und kostensensible Großabnehmer.',
-      bg: 'Сортирани износни партиди на килограм за промо щандове и обемни поръчки.',
+      tr: 'Kampanya reyonları, pazarlar ve toplu alımlar için tartı bazlı şeffaf paketli 3. kalite kiloluk havlu balyaları.',
+      en: 'Weight-priced transparent-packed 3rd quality cotton towel bales built for high-turnover promotions and wholesale.',
+      de: 'Nach Gewicht kalkulierte, transparent verpackte 3.-Wahl-Handtuchballen für Aktionsflächen und Großabnehmer.',
+      bg: 'Прозрачно пакетирани бали хавлиени кърпи 3-то качество на килограм за промо щандове и обемни поръчки.',
     },
     spec: {
       tr: 'KG Bazlı • Tasnifli Paket',
@@ -127,6 +128,13 @@ const SHOWCASE_CARDS: InteractivePillarItem[] = [
       de: 'Pro Kg • Sortierte Pakete',
       bg: 'На кг • Сортирани пакети',
     },
+    photos: [
+      '/images/kiloluk-3-kalite-1.jpg',
+      '/images/kiloluk-3-kalite-2.jpg',
+      '/images/kiloluk-3-kalite-3.jpg',
+      '/images/kiloluk-3-kalite-4.jpg',
+      '/images/kiloluk-3-kalite-5.jpg',
+    ],
   },
   {
     num: '04',
@@ -153,11 +161,12 @@ const SHOWCASE_CARDS: InteractivePillarItem[] = [
   },
 ];
 
-const TiltPillarCard: React.FC<{ item: InteractivePillarItem; lang: Language; delay: number }> = ({
-  item,
-  lang,
-  delay,
-}) => {
+const TiltPillarCard: React.FC<{
+  item: InteractivePillarItem;
+  lang: Language;
+  delay: number;
+  onOpenPhoto?: (photos: string[], index: number, title: string) => void;
+}> = ({ item, lang, delay, onOpenPhoto }) => {
   const { ref, tiltHandlers } = useTiltSpotlight<HTMLDivElement>(4.5);
   const Icon3D = item.icon;
   const isDark = item.variant === 'dark';
@@ -222,6 +231,34 @@ const TiltPillarCard: React.FC<{ item: InteractivePillarItem; lang: Language; de
           <Icon3D className="w-14 h-14" />
         </div>
       </div>
+
+      {/* Real Warehouse Bale Photo Strip (e.g., 3. Kalite Kiloluk Havlu) */}
+      {item.photos && item.photos.length > 0 && (
+        <div className="relative z-10 mt-5 pt-4 border-t border-zinc-200/80">
+          <div className="grid grid-cols-5 gap-2">
+            {item.photos.map((src, photoIdx) => (
+              <button
+                key={src}
+                type="button"
+                onClick={() => onOpenPhoto?.(item.photos!, photoIdx, item.title[lang])}
+                aria-label={`${item.title[lang]} — ${photoIdx + 1}/${item.photos!.length}`}
+                className="group/thumb relative aspect-[4/3] rounded-lg overflow-hidden border border-zinc-200 hover:border-[#C5A47E] bg-zinc-900 focus:outline-none transition-all"
+              >
+                <img
+                  src={src}
+                  alt={`${item.title[lang]} depo paketi ${photoIdx + 1}`}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-500"
+                />
+                <span className="pointer-events-none absolute inset-0 bg-zinc-950/0 group-hover/thumb:bg-zinc-950/30 transition-colors flex items-center justify-center">
+                  <ZoomIn className="w-3.5 h-3.5 text-white opacity-0 group-hover/thumb:opacity-100 transition-opacity" />
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
@@ -229,6 +266,39 @@ const TiltPillarCard: React.FC<{ item: InteractivePillarItem; lang: Language; de
 const AboutWorkshop: React.FC<AboutWorkshopProps> = ({ lang }) => {
   const sectionRef = useScrollReveal<HTMLElement>();
   const { ref: photoTiltRef, tiltHandlers: photoTiltHandlers } = useTiltSpotlight<HTMLDivElement>(4);
+  const [lightboxState, setLightboxState] = useState<{
+    photos: string[];
+    index: number;
+    title: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!lightboxState) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightboxState(null);
+      } else if (e.key === 'ArrowRight') {
+        setLightboxState((prev) =>
+          prev ? { ...prev, index: (prev.index + 1) % prev.photos.length } : null
+        );
+      } else if (e.key === 'ArrowLeft') {
+        setLightboxState((prev) =>
+          prev
+            ? { ...prev, index: (prev.index - 1 + prev.photos.length) % prev.photos.length }
+            : null
+        );
+      }
+    };
+
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [lightboxState]);
 
   // Scroll-scrubbed horizontal kinetic band tied directly to vertical scroll
   const handleMarqueeScrub = useCallback((el: HTMLDivElement, progress: number) => {
@@ -316,11 +386,113 @@ const AboutWorkshop: React.FC<AboutWorkshopProps> = ({ lang }) => {
           {/* Flowing Right Column: 4 Interactive 3D-Tilt + Cursor-Spotlight Cards with 56px Glossy 3D Icons */}
           <div className="lg:col-span-7 space-y-5">
             {SHOWCASE_CARDS.map((item, idx) => (
-              <TiltPillarCard key={item.num} item={item} lang={lang} delay={idx + 1} />
+              <TiltPillarCard
+                key={item.num}
+                item={item}
+                lang={lang}
+                delay={idx + 1}
+                onOpenPhoto={(photos, index, title) => setLightboxState({ photos, index, title })}
+              />
             ))}
           </div>
         </div>
       </div>
+
+      {/* Lightbox Modal for Pillar Real Warehouse Photos */}
+      {lightboxState && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxState.title}
+          onClick={() => setLightboxState(null)}
+          className="fixed inset-0 z-50 bg-[#09090B]/[0.9] backdrop-blur-md flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="animate-modal-in bg-[#09090B] border border-[#C5A47E]/45 rounded-xl max-w-3xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col"
+          >
+            <div className="relative bg-zinc-950 flex items-center justify-center h-[58vh] min-h-[280px]">
+              <img
+                src={lightboxState.photos[lightboxState.index]}
+                alt={`${lightboxState.title} — ${lightboxState.index + 1}`}
+                className="max-h-full max-w-full object-contain"
+              />
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxState((prev) =>
+                    prev
+                      ? {
+                          ...prev,
+                          index: (prev.index - 1 + prev.photos.length) % prev.photos.length,
+                        }
+                      : null
+                  )
+                }
+                aria-label="Previous"
+                className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-zinc-950/80 text-white hover:text-[#D4AF7A] border border-white/20"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxState((prev) =>
+                    prev ? { ...prev, index: (prev.index + 1) % prev.photos.length } : null
+                  )
+                }
+                aria-label="Next"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-zinc-950/80 text-white hover:text-[#D4AF7A] border border-white/20"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setLightboxState(null)}
+                aria-label="Close"
+                className="absolute top-3 right-3 p-2 rounded-full bg-zinc-950/80 text-white hover:text-[#D4AF7A] border border-white/20"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="bg-zinc-900 px-5 py-3 flex items-center justify-center gap-2.5 flex-wrap border-t border-white/10">
+              {lightboxState.photos.map((mSrc, mIdx) => (
+                <button
+                  key={mSrc}
+                  type="button"
+                  onClick={() =>
+                    setLightboxState((prev) => (prev ? { ...prev, index: mIdx } : null))
+                  }
+                  className={`w-14 h-11 rounded-lg overflow-hidden border-2 transition-all ${
+                    lightboxState.index === mIdx
+                      ? 'border-[#D4AF7A] scale-105'
+                      : 'border-white/20 opacity-60 hover:opacity-100'
+                  }`}
+                >
+                  <img src={mSrc} alt="" className="w-full h-full object-cover" />
+                </button>
+              ))}
+            </div>
+
+            <div className="px-5 py-4 text-white flex items-center justify-between gap-4 border-t border-white/10">
+              <div>
+                <span className="text-[11px] font-bold text-[#D4AF7A] uppercase tracking-wider tabular-nums-editorial">
+                  03 • {lightboxState.index + 1} / {lightboxState.photos.length}
+                </span>
+                <h4 className="font-luxury text-lg sm:text-xl font-bold">{lightboxState.title}</h4>
+              </div>
+              <a
+                href="#iletisim"
+                onClick={() => setLightboxState(null)}
+                className="px-4 py-2.5 rounded-lg bg-gold-metallic text-zinc-950 font-bold text-xs whitespace-nowrap shrink-0"
+              >
+                {LIST_CTA[lang]}
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

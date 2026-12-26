@@ -535,8 +535,13 @@ export const productGroups: ProductGroupItem[] = [
       de: 'Preisvorteilhafte 1., 2. und 3. Wahl Exportüberschusshandtücher in allen Größen, verpackt und nach Gewicht (pro Kg) direkt aus Denizli für Händler und Betriebe.',
       bg: 'Изгодни пакетирани памучни кърпи в 1-во, 2-ро и 3-то качество във всички размери, продавани на килограм директно от Денизли за магазини и търговци на едро.',
     },
-    image: '/images/stok-havlu-1.jpg',
+    image: '/images/kiloluk-3-kalite-1.jpg',
     images: [
+      '/images/kiloluk-3-kalite-1.jpg',
+      '/images/kiloluk-3-kalite-2.jpg',
+      '/images/kiloluk-3-kalite-3.jpg',
+      '/images/kiloluk-3-kalite-4.jpg',
+      '/images/kiloluk-3-kalite-5.jpg',
       '/images/stok-havlu-1.jpg',
       '/images/stok-havlu-2.jpg',
       '/images/stok-havlu-3.jpg',
@@ -605,6 +610,81 @@ export const productGroups: ProductGroupItem[] = [
 export const stokExpandedCards: ProductGroupItem[] = [
   {
     num: '06-A',
+    id: 'stok-kiloluk-3-kalite',
+    categoryKey: 'stok',
+    categoryName: {
+      tr: '3. Kalite • Kiloluk Havlu',
+      en: '3rd Quality • Per-Kg Towels',
+      de: '3. Qualität • Kiloware-Handtücher',
+      bg: '3-то качество • Кърпи на кг',
+    },
+    title: {
+      tr: '3. Kalite Kiloluk Havlu (Paketli Çuval & Balya)',
+      en: '3rd Quality Per-Kg Towels (Packaged Bales)',
+      de: '3. Qualität Kiloware-Handtücher (Verpackte Ballen)',
+      bg: '3-то качество кърпи на килограм (Пакетирани бали)',
+    },
+    desc: {
+      tr: 'Kampanya reyonları, semt pazarları ve ekonomik toptan satışlar için şeffaf ambalajlı, karışık renkli ve ebat tasnifli 3. kalite kiloluk havlu balyaları.',
+      en: 'Transparent-packed assorted-color and size-sorted 3rd quality per-kg towel bales built for value wholesale and promotional retail.',
+      de: 'Transparent verpackte, farblich sortierte 3.-Wahl-Handtuchballen nach Gewicht für Aktionsverkäufe und wirtschaftlichen Großhandel.',
+      bg: 'Прозрачно пакетирани бали кърпи 3-то качество на килограм за промо щандове и изгодна търговия на едро.',
+    },
+    image: '/images/kiloluk-3-kalite-1.jpg',
+    images: [
+      '/images/kiloluk-3-kalite-1.jpg',
+      '/images/kiloluk-3-kalite-2.jpg',
+      '/images/kiloluk-3-kalite-3.jpg',
+      '/images/kiloluk-3-kalite-4.jpg',
+      '/images/kiloluk-3-kalite-5.jpg',
+    ],
+    subItems: [
+      {
+        label: {
+          tr: '50x90 cm 3. Kalite Kiloluk El & Yüz Havlusu',
+          en: '50x90 cm 3rd Quality Per-Kg Hand Towel',
+          de: '50x90 cm 3. Wahl Handtuch (pro Kg)',
+          bg: '50x90 см 3-то качество кърпа за ръце и лице (на кг)',
+        },
+        spec: {
+          tr: 'Tartı / Kilo Bazlı',
+          en: 'Sold by Weight (Kg)',
+          de: 'Verkauf nach Gewicht (Kg)',
+          bg: 'Продажба на кг',
+        },
+      },
+      {
+        label: {
+          tr: '70x140 cm 3. Kalite Kiloluk Banyo Havlusu',
+          en: '70x140 cm 3rd Quality Per-Kg Bath Towel',
+          de: '70x140 cm 3. Wahl Duschtuch (pro Kg)',
+          bg: '70x140 см 3-то качество кърпа за баня (на кг)',
+        },
+        spec: {
+          tr: 'Tartı / Kilo Bazlı',
+          en: 'Sold by Weight (Kg)',
+          de: 'Verkauf nach Gewicht (Kg)',
+          bg: 'Продажба на кг',
+        },
+      },
+      {
+        label: {
+          tr: 'Karışık Renk & Ebat 25–50 KG Balya / Çuval',
+          en: 'Assorted Color & Size 25–50 KG Bales',
+          de: 'Gemischte Farben & Größen 25–50 KG Ballen',
+          bg: 'Микс цветове и размери 25–50 кг бали',
+        },
+        spec: {
+          tr: '81 İle Ambar Çıkışı',
+          en: '81-Province Freight',
+          de: 'Versand in 81 Provinzen',
+          bg: 'Доставка в 81 области',
+        },
+      },
+    ],
+  },
+  {
+    num: '06-B',
     id: 'stok-kiloluk-havlu-paketli',
     categoryKey: 'stok',
     categoryName: {
@@ -673,7 +753,7 @@ export const stokExpandedCards: ProductGroupItem[] = [
     ],
   },
   {
-    num: '06-B',
+    num: '06-C',
     id: 'stok-kiloluk-havlu-kabartmali',
     categoryKey: 'stok',
     categoryName: {
@@ -742,7 +822,7 @@ export const stokExpandedCards: ProductGroupItem[] = [
     ],
   },
   {
-    num: '06-C',
+    num: '06-D',
     id: 'stok-kiloluk-havlu-bordurlu',
     categoryKey: 'stok',
     categoryName: {
