@@ -27,10 +27,10 @@ interface ServicesProps {
 }
 
 const CATALOG_TAG: LocalizedText = {
-  tr: '1. 2. 3. KALİTE KOLEKSİYON • TOPTAN & PERAKENDE',
-  en: '1ST, 2ND & 3RD QUALITY • WHOLESALE & RETAIL',
-  de: '1., 2. & 3. QUALITÄT • GROSS- & EINZELHANDEL',
-  bg: '1-ВО, 2-РО И 3-ТО КАЧЕСТВО • НА ЕДРО И ДРЕБНО',
+  tr: '1. 2. 3. KALİTE KOLEKSİYON • DOĞRUDAN TOPTAN',
+  en: '1ST, 2ND & 3RD QUALITY • DIRECT WHOLESALE',
+  de: '1., 2. & 3. QUALITÄT • DIREKT-GROSSHANDEL',
+  bg: '1-ВО, 2-РО И 3-ТО КАЧЕСТВО • ДИРЕКТНО НА ЕДРО',
 };
 
 const CATALOG_TITLE: LocalizedText = {

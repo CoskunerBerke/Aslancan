@@ -186,10 +186,10 @@ export const productGroups: ProductGroupItem[] = [
           bg: '30x50 см Кърпа за гости и салони',
         },
         spec: {
-          tr: '1. 2. 3. Kalite • Toptan & Adetli',
-          en: '1st, 2nd, 3rd Grade • Wholesale & Retail',
-          de: '1. 2. 3. Wahl • Groß- & Einzelhandel',
-          bg: '1, 2, 3 качество • На едро и дребно',
+          tr: '1. 2. 3. Kalite • Toptan Seri',
+          en: '1st, 2nd, 3rd Grade • Wholesale',
+          de: '1. 2. 3. Wahl • Großhandel',
+          bg: '1, 2, 3 качество • На едро',
         },
       },
     ],
@@ -350,10 +350,10 @@ export const productGroups: ProductGroupItem[] = [
       },
       {
         label: {
-          tr: 'Toptan & Perakende Yastık Kılıfı (50x70 cm)',
-          en: 'Wholesale & Retail Pillowcases (50x70 cm)',
-          de: 'Groß- & Einzelhandel Kissenbezüge (50x70 cm)',
-          bg: 'Калъфки за възглавници на едро и дребно (50x70 см)',
+          tr: 'Toptan Yastık Kılıfı (50x70 cm)',
+          en: 'Wholesale Pillowcases (50x70 cm)',
+          de: 'Großhandel Kissenbezüge (50x70 cm)',
+          bg: 'Калъфки за възглавници на едро (50x70 см)',
         },
         spec: {
           tr: '%100 Pamuk Dokuma',
@@ -381,10 +381,10 @@ export const productGroups: ProductGroupItem[] = [
       bg: 'Постелки за баня и непромокаеми протектори за матраци',
     },
     desc: {
-      tr: 'Otel ve ev kullanımı için ayak izli %100 pamuk banyo paspasları ile nefes alan membranlı sıvı geçirmez yatak alezlerinde toptan ve perakende seçenekleri.',
-      en: 'Footprint 100% cotton bath mats for hotel and home use, plus breathable membrane waterproof mattress protectors for wholesale and retail supply.',
-      de: 'Badematten mit Fußmotiv aus 100 % Baumwolle für Hotel und Zuhause sowie atmungsaktive, wasserdichte Membran-Matratzenschoner für Groß- und Einzelhandel.',
-      bg: '100% памучни постелки за баня със стъпки за хотел и дом, както и дишащи непромокаеми протектори за матраци с мембрана за търговия на едро и дребно.',
+      tr: 'Otel ve ev kullanımı için ayak izli %100 pamuk banyo paspasları ile nefes alan membranlı sıvı geçirmez yatak alezlerinde toptan satış.',
+      en: 'Footprint 100% cotton bath mats for hotel and home use, plus breathable membrane waterproof mattress protectors for direct wholesale supply.',
+      de: 'Badematten mit Fußmotiv aus 100 % Baumwolle für Hotel und Zuhause sowie atmungsaktive, wasserdichte Membran-Matratzenschoner im Großhandel.',
+      bg: '100% памучни постелки за баня със стъпки за хотел и дом, както и дишащи непромокаеми протектори за матраци с мембрана за търговия на едро.',
     },
     image: '/images/otel-paspas.jpg',
     subItems: [
@@ -463,17 +463,17 @@ export const productGroups: ProductGroupItem[] = [
       bg: 'Домашен текстил, спални комплекти и покривки за маса',
     },
     desc: {
-      tr: 'Ev tekstili mağazaları, toptancılar ve perakende müşteriler için %100 pamuk nevresim takımları, kapitoneli alezler, her ölçüde lastikli çarşaflar ve dokuma masa örtüleri.',
-      en: '100% cotton duvet cover sets, quilted mattress protectors, fitted sheets in all dimensions, and woven tablecloths for home textile retailers and individual buyers.',
-      de: 'Bettwäschegarnituren aus 100 % Baumwolle, gesteppte Matratzenschoner, Spannbettlaken in allen Größen und gewebte Tischdecken für Fachhandel und Privatkunden.',
-      bg: 'Спални комплекти от 100% памук, капитонирани протектори, чаршафи с ластик във всички размери и тъкани покривки за маса за магазини и дома.',
+      tr: 'Ev tekstili mağazaları, çeyiz işletmeleri ve toptancılar için %100 pamuk nevresim takımları, kapitoneli alezler, her ölçüde lastikli çarşaflar ve dokuma masa örtüleri.',
+      en: '100% cotton duvet cover sets, quilted mattress protectors, fitted sheets in all dimensions, and woven tablecloths for home textile stores and wholesalers.',
+      de: 'Bettwäschegarnituren aus 100 % Baumwolle, gesteppte Matratzenschoner, Spannbettlaken in allen Größen und gewebte Tischdecken für Fachhandel und Großhändler.',
+      bg: 'Спални комплекти от 100% памук, капитонирани протектори, чаршафи с ластик във всички размери и тъкани покривки за маса за магазини и търговци на едро.',
     },
     image: '/images/ev-tekstili.jpg',
     subItems: [
       {
         label: {
           tr: 'Ev & Mağaza Tipi Pamuk Nevresim Takımları',
-          en: 'Home & Retail Cotton Duvet Cover Sets',
+          en: 'Home & Store Cotton Duvet Cover Sets',
           de: 'Heim- & Fachhandels-Baumwollbettwäsche',
           bg: 'Памучни спални комплекти за дома и магазини',
         },
@@ -612,9 +612,9 @@ export const productGroups: ProductGroupItem[] = [
           bg: 'Микс цветове и бордюри пакетирани стокови кърпи',
         },
         spec: {
-          tr: 'Çuval, Koli & Adetli Toptan',
-          en: 'Bale, Box & Piece Wholesale',
-          de: 'Ballen-, Karton- & Stückverkauf',
+          tr: 'Çuval & Koli Toptan',
+          en: 'Bale & Carton Wholesale',
+          de: 'Ballen- & Karton-Großhandel',
           bg: 'На едро в чували и кашони',
         },
       },
@@ -731,10 +731,10 @@ export const stokExpandedCards: ProductGroupItem[] = [
           bg: '50x90 см Пакетирана стокова кърпа (1, 2, 3 качество)',
         },
         spec: {
-          tr: 'Kiloluk / Adetli',
-          en: 'Per Kg / Piece',
-          de: 'Pro Kg / Stück',
-          bg: 'На кг / На брой',
+          tr: 'Kiloluk / Koli',
+          en: 'Per Kg / Carton',
+          de: 'Pro Kg / Karton',
+          bg: 'На кг / Кашон',
         },
       },
       {
@@ -745,10 +745,10 @@ export const stokExpandedCards: ProductGroupItem[] = [
           bg: '70x140 см Хавлиена стокова кърпа за баня',
         },
         spec: {
-          tr: 'Kiloluk / Adetli',
-          en: 'Per Kg / Piece',
-          de: 'Pro Kg / Stück',
-          bg: 'На кг / На брой',
+          tr: 'Kiloluk / Koli',
+          en: 'Per Kg / Carton',
+          de: 'Pro Kg / Karton',
+          bg: 'На кг / Кашон',
         },
       },
       {

@@ -76,10 +76,10 @@ const FAQ_ITEMS: { num: string; q: LocalizedText; a: LocalizedText }[] = [
       bg: 'Снабдявате ли магазини за кърпи и халати, както и големи и малки предприятия?',
     },
     a: {
-      tr: 'Evet. Havlu satan mağazalara, bornoz satan işletmelere, çeyiz/ev tekstili dükkanlarına, büyük ve küçük ölçekli tüm işletmelere, yurtlara, spa/hamam tesislerine ve otellere hem toptan hem de sayıya göre perakende sevkiyat yapıyoruz.',
-      en: 'Yes. We supply towel and bathrobe retailers, home textile stores, large and small commercial businesses, dormitories, spas, and hotels with both wholesale and quantity-based retail orders.',
-      de: 'Ja. Wir beliefern Fachhändler für Handtücher und Bademäntel, Heimtextilgeschäfte, große und kleine Unternehmen, Wohnheime, Spas und Hotels im Groß- und Einzelhandel.',
-      bg: 'Да. Снабдяваме магазини за кърпи и халати, търговци на домашен текстил, големи и малки фирми, общежития, СПА центрове и хотели на едро и дребно.',
+      tr: 'Evet. Havlu satan mağazalara, bornoz satan işletmelere, çeyiz/ev tekstili dükkanlarına, büyük ve küçük ölçekli tüm işletmelere, yurtlara, spa/hamam tesislerine ve otellere koli, çuval ve karma seri hâlinde toptan sevkiyat yapıyoruz.',
+      en: 'Yes. We supply towel and bathrobe shops, home textile stores, large and small commercial businesses, dormitories, spas, and hotels with wholesale bale, carton, and mixed-series orders.',
+      de: 'Ja. Wir beliefern Fachhändler für Handtücher und Bademäntel, Heimtextilgeschäfte, große und kleine Unternehmen, Wohnheime, Spas und Hotels direkt im Großhandel.',
+      bg: 'Да. Снабдяваме магазини за кърпи и халати, търговци на домашен текстил, големи и малки фирми, общежития, СПА центрове и хотели директно на едро.',
     },
   },
   {
@@ -121,8 +121,8 @@ const FAQ_ITEMS: { num: string; q: LocalizedText; a: LocalizedText }[] = [
       bg: 'Откъде мога да закупя кърпи и халати на едро в Денизли?',
     },
     a: {
-      tr: 'Denizli Merkezefendi Akçeşme Mah. 2612 Sokak No: 28/2 adresindeki Aslancan Tekstil merkez deposundan aracı komisyonu olmadan 1. kalite, 2. kalite ve 3. kalite toptan ve perakende havlu, otel havlusu, bornoz, nevresim takımı, banyo paspası ve sıvı geçirmez alez alınabilir. İletişim: 0535 823 58 85.',
-      en: 'You can purchase 1st, 2nd, and 3rd quality wholesale and retail towels, hotel towels, bathrobes, duvet cover sets, bath mats, and waterproof protectors directly without middlemen at Aslancan Textile Denizli (Akcesme Mah. 2612 St. No: 28/2, Tel: +90 535 823 58 85).',
+      tr: 'Denizli Merkezefendi Akçeşme Mah. 2612 Sokak No: 28/2 adresindeki Aslancan Tekstil merkez deposundan aracı komisyonu olmadan 1. kalite, 2. kalite ve 3. kalite toptan havlu, otel havlusu, bornoz, nevresim takımı, banyo paspası ve sıvı geçirmez alez alınabilir. İletişim: 0535 823 58 85.',
+      en: 'You can purchase 1st, 2nd, and 3rd quality wholesale towels, hotel towels, bathrobes, duvet cover sets, bath mats, and waterproof protectors directly without middlemen at Aslancan Textile Denizli (Akcesme Mah. 2612 St. No: 28/2, Tel: +90 535 823 58 85).',
       de: 'Bei Aslancan Textil in Denizli (Akcesme Mah. 2612 Str. Nr. 28/2, Tel: +90 535 823 58 85) erhalten Sie Handtücher, Hotelhandtücher, Bademäntel, Bettwäsche und Matratzenschoner in 1., 2. und 3. Qualität direkt ab Lager.',
       bg: 'В централния склад на Асланджан Текстил в Денизли (кв. Акчешме, ул. 2612 № 28/2, тел: +90 535 823 58 85) можете да закупите директно кърпи, халати, спално бельо и протектори в 1-во, 2-ро и 3-то качество.',
     },
@@ -194,10 +194,10 @@ const TEXTS: Record<string, LocalizedText> = {
     bg: 'Понеделник – Събота: 08:30 – 18:00 ч.',
   },
   hoursDesc: {
-    tr: 'Toptan & adetli perakende • 81 ile aynı gün ambar sevkiyatı.',
-    en: 'Wholesale & quantity retail • Same-day 81-province freight.',
-    de: 'Groß- & Einzelhandel • Versand in alle 81 Provinzen.',
-    bg: 'На едро и дребно • Доставка във всички 81 области.',
+    tr: 'Toptan depo çıkışı • 81 ile aynı gün ambar sevkiyatı.',
+    en: 'Direct wholesale dispatch • Same-day 81-province freight.',
+    de: 'Direkt-Großhandel • Versand in alle 81 Provinzen.',
+    bg: 'Търговия на едро • Доставка във всички 81 области.',
   },
   callBtn: {
     tr: '0535 823 58 85 Ara',
@@ -326,10 +326,10 @@ const TEXTS: Record<string, LocalizedText> = {
     bg: 'МЕРКЕЗЕФЕНДИ / ДЕНИЗЛИ • ДИРЕКТЕН СКЛАД',
   },
   ctaTitleStart: {
-    tr: 'Toptan & Perakende Alımda',
-    en: 'Wholesale & Retail Supply at',
-    de: 'Groß- & Einzelhandel zu',
-    bg: 'На едро и дребно по',
+    tr: 'Toptan Tekstil Alımında',
+    en: 'Wholesale Textile Supply at',
+    de: 'Textil-Großhandel zu',
+    bg: 'Текстил на едро по',
   },
   ctaTitleAccent: {
     tr: 'Doğrudan Depo Fiyatı.',
@@ -395,7 +395,7 @@ const QUALITY_OPTIONS_BY_LANG: Record<Language, string[]> = {
     '1. 2. 3. Kalite Karışık Teklif',
   ],
   en: [
-    '1st Quality (Retail & Hotel)',
+    '1st Quality (Store & Hotel)',
     '2nd Quality (Value)',
     '3rd Quality / Per-Kg Stock',
     'Mixed 1st–3rd Grade Quote',
@@ -664,7 +664,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang, selectedProduct }
 
                 <div className="space-y-3">
                   <a
-                    href="https://wa.me/905358235885?text=Merhaba%20Aslancan%20Tekstil,%20toptan%20ve%20perakende%20güncel%20depo%20fiyat%20listesi%20almak%20istiyorum."
+                    href="https://wa.me/905358235885?text=Merhaba%20Aslancan%20Tekstil,%20toptan%20güncel%20depo%20fiyat%20listesi%20almak%20istiyorum."
                     target="_blank"
                     rel="noopener noreferrer"
                     onMouseMove={handleMagneticMove}

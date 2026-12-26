@@ -73,7 +73,7 @@ const SHOWCASE_CARDS: InteractivePillarItem[] = [
     icon: QualityCrown3D,
     title: {
       tr: '1. Kalite — Vitrin & Otel Serisi',
-      en: '1st Quality — Retail & Hotel Class',
+      en: '1st Quality — Store & Hotel Class',
       de: '1. Qualität — Fachhandel & Hotel',
       bg: '1-во качество — Магазин и Хотел',
     },

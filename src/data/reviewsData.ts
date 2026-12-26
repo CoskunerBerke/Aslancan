@@ -106,10 +106,10 @@ export const reviewsList: ReviewItem[] = [
     id: 5,
     author: 'Zeliha D.',
     role: {
-      tr: 'Perakende & Çeyiz Müşterisi • İzmir',
-      en: 'Retail Customer • Izmir',
-      de: 'Einzelhandelskundin • Izmir',
-      bg: 'Клиент на дребно • Измир',
+      tr: 'Çeyiz & Ev Tekstili Mağazası • İzmir',
+      en: 'Home Textile Store Owner • Izmir',
+      de: 'Heimtextil-Fachgeschäft • Izmir',
+      bg: 'Магазин за домашен текстил • Измир',
     },
     productGroup: {
       tr: 'Ev Tekstili, Masa Örtüsü & Nevresim',
@@ -119,10 +119,10 @@ export const reviewsList: ReviewItem[] = [
     },
     rating: 5,
     content: {
-      tr: 'Toptancı olmalarına rağmen adetli ev tekstili ve bornoz siparişimde de çok samimi şekilde yardımcı oldular. Kumaşların dokusu mağaza ürünlerinden çok daha kaliteli.',
-      en: 'Even though they are primarily wholesalers, they kindly assisted with my multi-piece home textile and bathrobe order. The cotton texture is far superior to retail chain stores.',
-      de: 'Obwohl sie hauptsächlich im Großhandel tätig sind, wurde mir bei meiner Einzelbestellung für Heimtextilien und Bademäntel sehr freundlich geholfen. Höchste Baumwollqualität.',
-      bg: 'Въпреки че работят основно на едро, ми помогнаха изключително любезно за поръчката ми на домашен текстил и халати. Материята е с много по-високо качество.',
+      tr: 'Mağazamız için aldığımız çeyizlik ev tekstili, masa örtüsü ve bornoz serilerinde çok samimi şekilde yardımcı oldular. Kumaşların dokusu ve paketlemesi müşterilerimizden tam not aldı.',
+      en: 'They assisted us seamlessly with our store’s home textile, tablecloth, and bathrobe wholesale orders. The cotton texture and packaging impressed all of our buyers.',
+      de: 'Bei unseren Großhandelsbestellungen für Heimtextilien, Tischdecken und Bademäntel für unser Geschäft wurde uns hervorragend geholfen. Höchste Baumwollqualität.',
+      bg: 'Помогнаха ни изключително професионално за поръчката на едро на домашен текстил, покривки и халати за нашия магазин. Материята е с превъзходно качество.',
     },
   },
   {

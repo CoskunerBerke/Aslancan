@@ -78,10 +78,10 @@ const TAG_1: LocalizedText = {
 };
 
 const TAG_2: LocalizedText = {
-  tr: 'TOPTAN & PERAKENDE',
-  en: 'WHOLESALE & RETAIL',
-  de: 'GROSS- & EINZELHANDEL',
-  bg: 'НА ЕДРО И ДРЕБНО',
+  tr: 'DOĞRUDAN TOPTAN',
+  en: 'DIRECT WHOLESALE',
+  de: 'DIREKT-GROSSHANDEL',
+  bg: 'ДИРЕКТНО НА ЕДРО',
 };
 
 const TAG_3: LocalizedText = {
@@ -106,10 +106,10 @@ const MAP_LINK_LABEL: LocalizedText = {
 };
 
 const MONUMENT_SUB: LocalizedText = {
-  tr: 'DENİZLİ • MERKEZEFENDİ • TOPTAN & PERAKENDE TEKSTİL MERKEZİ',
-  en: 'DENIZLI • MERKEZEFENDI • WHOLESALE & RETAIL TEXTILE CENTER',
-  de: 'DENIZLI • MERKEZEFENDI • GROSS- & EINZELHANDEL TEXTILZENTRUM',
-  bg: 'ДЕНИЗЛИ • МЕРКЕЗЕФЕНДИ • ТЕКСТИЛЕН ЦЕНТЪР НА ЕДРО И ДРЕБНО',
+  tr: 'DENİZLİ • MERKEZEFENDİ • TOPTAN TEKSTİL MERKEZİ',
+  en: 'DENIZLI • MERKEZEFENDI • WHOLESALE TEXTILE CENTER',
+  de: 'DENIZLI • MERKEZEFENDI • TEXTIL-GROSSHANDELSZENTRUM',
+  bg: 'ДЕНИЗЛИ • МЕРКЕЗЕФЕНДИ • ТЕКСТИЛЕН ЦЕНТЪР НА ЕДРО',
 };
 
 const COL_1_LINKS = [
@@ -327,7 +327,7 @@ const Footer: React.FC<FooterProps> = ({ lang }) => {
 
             <div className="flex items-center gap-2.5 shrink-0">
               <a
-                href="https://wa.me/905358235885?text=Merhaba%20Aslancan%20Tekstil,%20toptan%20ve%20perakende%20fiyat%20listesi%20almak%20istiyorum."
+                href="https://wa.me/905358235885?text=Merhaba%20Aslancan%20Tekstil,%20toptan%20fiyat%20listesi%20almak%20istiyorum."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-[#D4AF7A] text-zinc-200 hover:text-zinc-950 border border-[#C5A47E]/35 hover:border-[#D4AF7A] text-xs font-semibold transition-all whitespace-nowrap"

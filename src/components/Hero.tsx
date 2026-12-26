@@ -48,10 +48,10 @@ const HERO_EYEBROW: LocalizedText = {
 };
 
 const HERO_SUBTITLE: LocalizedText = {
-  tr: 'Denizli merkez depodan 1. 2. 3. kalite toptan & perakende tekstil — 81 ile aynı gün sevkiyat.',
-  en: '1st, 2nd & 3rd quality wholesale and retail textiles direct from Denizli — same-day dispatch.',
-  de: 'Textilien in 1., 2. & 3. Qualität direkt ab Lager Denizli — Groß- & Einzelhandel mit Tagesversand.',
-  bg: 'Текстил 1-во, 2-ро и 3-то качество директно от Денизли — на едро и дребно с ежедневна доставка.',
+  tr: 'Denizli merkez depodan 1. 2. 3. kalite toptan tekstil — 81 ile aynı gün sevkiyat.',
+  en: '1st, 2nd & 3rd quality wholesale textiles direct from Denizli — same-day dispatch.',
+  de: 'Textilien in 1., 2. & 3. Qualität direkt ab Lager Denizli — Großhandel mit Tagesversand.',
+  bg: 'Текстил 1-во, 2-ро и 3-то качество директно от Денизли — на едро с ежедневна доставка.',
 };
 
 const HERO_EXPLORE_BTN: LocalizedText = {
@@ -207,7 +207,7 @@ const Hero: React.FC<HeroProps> = ({ lang, onGoToContact }) => {
 
             {lang === 'tr' && (
               <h1 className="font-luxury text-3xl sm:text-5xl xl:text-[56px] font-bold text-white tracking-tight leading-[1.12] sm:leading-[1.08] mb-5 drop-shadow-sm">
-                Denizli’den Toptan & Perakende{' '}
+                Denizli’den Toptan{' '}
                 <span className="italic font-normal text-gold-metallic">
                   Havlu, Bornoz, Nevresim, Paspas ve Alez.
                 </span>
@@ -215,7 +215,7 @@ const Hero: React.FC<HeroProps> = ({ lang, onGoToContact }) => {
             )}
             {lang === 'en' && (
               <h1 className="font-luxury text-3xl sm:text-5xl xl:text-[56px] font-bold text-white tracking-tight leading-[1.12] sm:leading-[1.08] mb-5 drop-shadow-sm">
-                Wholesale & Retail{' '}
+                Wholesale{' '}
                 <span className="italic font-normal text-gold-metallic">
                   Towels, Bathrobes, Bedding, Bath Mats & Protectors.
                 </span>
@@ -223,7 +223,7 @@ const Hero: React.FC<HeroProps> = ({ lang, onGoToContact }) => {
             )}
             {lang === 'de' && (
               <h1 className="font-luxury text-3xl sm:text-5xl xl:text-[54px] font-bold text-white tracking-tight leading-[1.12] sm:leading-[1.08] mb-5 drop-shadow-sm">
-                Groß- & Einzelhandel für{' '}
+                Großhandel für{' '}
                 <span className="italic font-normal text-gold-metallic">
                   Handtücher, Bademäntel, Bettwäsche, Matten & Schoner.
                 </span>
@@ -231,7 +231,7 @@ const Hero: React.FC<HeroProps> = ({ lang, onGoToContact }) => {
             )}
             {lang === 'bg' && (
               <h1 className="font-luxury text-3xl sm:text-5xl xl:text-[52px] font-bold text-white tracking-tight leading-[1.14] sm:leading-[1.1] mb-5 drop-shadow-sm">
-                Търговия на едро и дребно с{' '}
+                Търговия на едро с{' '}
                 <span className="italic font-normal text-gold-metallic">
                   кърпи, халати, спално бельо, постелки и протектори.
                 </span>
