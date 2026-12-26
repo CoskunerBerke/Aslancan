@@ -125,6 +125,16 @@ export const productGroups: ProductGroupItem[] = [
       bg: 'Изтъкани в Денизли от 100% памук; хавлиени кърпи за ръце, лице и баня в 1-во, 2-ро и 3-то качество за магазини, търговци на едро, големи и малки обекти.',
     },
     image: '/images/otel-havlu.jpg',
+    images: [
+      '/images/otel-havlu.jpg',
+      '/images/birinci-kalite-1.jpg',
+      '/images/birinci-kalite-2.jpg',
+      '/images/birinci-kalite-4.jpg',
+      '/images/birinci-kalite-5.jpg',
+      '/images/birinci-kalite-6.jpg',
+      '/images/birinci-kalite-7.jpg',
+      '/images/birinci-kalite-8.jpg',
+    ],
     subItems: [
       {
         label: {
@@ -207,7 +217,12 @@ export const productGroups: ProductGroupItem[] = [
       bg: 'Халати за възрастни, семейни комплекти халати в кутия и детски халати в 1-во, 2-ро и 3-то качество за магазини, търговци, бизнеси, СПА и хотели.',
     },
     image: '/images/bornoz-vitrin.jpg',
-    images: ['/images/bornoz-vitrin.jpg', '/images/bornoz-aile-seti.jpg', '/images/bornoz-grubu.jpg'],
+    images: [
+      '/images/bornoz-vitrin.jpg',
+      '/images/bornoz-aile-seti.jpg',
+      '/images/birinci-kalite-3.jpg',
+      '/images/bornoz-grubu.jpg',
+    ],
     subItems: [
       {
         label: {

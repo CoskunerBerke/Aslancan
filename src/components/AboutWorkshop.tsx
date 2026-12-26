@@ -1,5 +1,5 @@
 import React, { useCallback, useState, useEffect } from 'react';
-import { ArrowRight, X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
+import { ArrowRight, X, ChevronLeft, ChevronRight, ZoomIn, Play } from 'lucide-react';
 import { Language, LocalizedText } from '../data/productsData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useTiltSpotlight, useScrollScrub } from '../hooks/useKineticEffects';
@@ -49,6 +49,13 @@ const LIST_CTA: LocalizedText = {
   bg: 'Поискайте ценова листа',
 };
 
+interface PillarMediaItem {
+  type: 'image' | 'video';
+  src: string;
+  poster?: string;
+  alt: string;
+}
+
 interface InteractivePillarItem {
   num: string;
   variant: 'dark' | 'light';
@@ -56,7 +63,7 @@ interface InteractivePillarItem {
   title: LocalizedText;
   desc: LocalizedText;
   spec: LocalizedText;
-  photos?: string[];
+  media?: PillarMediaItem[];
 }
 
 const SHOWCASE_CARDS: InteractivePillarItem[] = [
@@ -82,6 +89,54 @@ const SHOWCASE_CARDS: InteractivePillarItem[] = [
       de: '20/2 Ring • Volle GSM',
       bg: '20/2 Ринг • Пълен GSM',
     },
+    media: [
+      {
+        type: 'video',
+        src: '/videos/birinci-kalite-depo.mp4',
+        poster: '/images/birinci-kalite-video-poster.jpg',
+        alt: '1. Kalite Denizli merkez depo stok videosu',
+      },
+      {
+        type: 'image',
+        src: '/images/birinci-kalite-1.jpg',
+        alt: '1. Kalite pamuk havlu renk skalası',
+      },
+      {
+        type: 'image',
+        src: '/images/birinci-kalite-2.jpg',
+        alt: '1. Kalite el yüz ve banyo havlu serisi',
+      },
+      {
+        type: 'image',
+        src: '/images/birinci-kalite-3.jpg',
+        alt: '1. Kalite 7-8 yaş çocuk bornozu balyaları',
+      },
+      {
+        type: 'image',
+        src: '/images/birinci-kalite-4.jpg',
+        alt: '1. Kalite şeffaf paketli pastel havlu balyaları',
+      },
+      {
+        type: 'image',
+        src: '/images/birinci-kalite-5.jpg',
+        alt: '1. Kalite renkli paketli havlu balyaları',
+      },
+      {
+        type: 'image',
+        src: '/images/birinci-kalite-6.jpg',
+        alt: '1. Kalite Denizli depo balya stok duvarı',
+      },
+      {
+        type: 'image',
+        src: '/images/birinci-kalite-7.jpg',
+        alt: '1. Kalite bordürlü renkli havlu stokları',
+      },
+      {
+        type: 'image',
+        src: '/images/birinci-kalite-8.jpg',
+        alt: '1. Kalite depo içi havlu ve pike serileri',
+      },
+    ],
   },
   {
     num: '02',
@@ -128,12 +183,32 @@ const SHOWCASE_CARDS: InteractivePillarItem[] = [
       de: 'Pro Kg • Sortierte Pakete',
       bg: 'На кг • Сортирани пакети',
     },
-    photos: [
-      '/images/kiloluk-3-kalite-1.jpg',
-      '/images/kiloluk-3-kalite-2.jpg',
-      '/images/kiloluk-3-kalite-3.jpg',
-      '/images/kiloluk-3-kalite-4.jpg',
-      '/images/kiloluk-3-kalite-5.jpg',
+    media: [
+      {
+        type: 'image',
+        src: '/images/kiloluk-3-kalite-1.jpg',
+        alt: '3. Kalite kiloluk havlu depo paketi 1',
+      },
+      {
+        type: 'image',
+        src: '/images/kiloluk-3-kalite-2.jpg',
+        alt: '3. Kalite kiloluk havlu depo paketi 2',
+      },
+      {
+        type: 'image',
+        src: '/images/kiloluk-3-kalite-3.jpg',
+        alt: '3. Kalite kiloluk havlu depo paketi 3',
+      },
+      {
+        type: 'image',
+        src: '/images/kiloluk-3-kalite-4.jpg',
+        alt: '3. Kalite kiloluk havlu depo paketi 4',
+      },
+      {
+        type: 'image',
+        src: '/images/kiloluk-3-kalite-5.jpg',
+        alt: '3. Kalite kiloluk havlu depo paketi 5',
+      },
     ],
   },
   {
@@ -165,8 +240,8 @@ const TiltPillarCard: React.FC<{
   item: InteractivePillarItem;
   lang: Language;
   delay: number;
-  onOpenPhoto?: (photos: string[], index: number, title: string) => void;
-}> = ({ item, lang, delay, onOpenPhoto }) => {
+  onOpenMedia?: (media: PillarMediaItem[], index: number, title: string, num: string) => void;
+}> = ({ item, lang, delay, onOpenMedia }) => {
   const { ref, tiltHandlers } = useTiltSpotlight<HTMLDivElement>(4.5);
   const Icon3D = item.icon;
   const isDark = item.variant === 'dark';
@@ -232,28 +307,47 @@ const TiltPillarCard: React.FC<{
         </div>
       </div>
 
-      {/* Real Warehouse Bale Photo Strip (e.g., 3. Kalite Kiloluk Havlu) */}
-      {item.photos && item.photos.length > 0 && (
-        <div className="relative z-10 mt-5 pt-4 border-t border-zinc-200/80">
-          <div className="grid grid-cols-5 gap-2">
-            {item.photos.map((src, photoIdx) => (
+      {/* Real Warehouse Media Strip (Photos & Depot Video) */}
+      {item.media && item.media.length > 0 && (
+        <div
+          className={`relative z-10 mt-5 pt-4 border-t ${
+            isDark ? 'border-white/10' : 'border-zinc-200/80'
+          }`}
+        >
+          <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+            {item.media.map((m, mediaIdx) => (
               <button
-                key={src}
+                key={m.src}
                 type="button"
-                onClick={() => onOpenPhoto?.(item.photos!, photoIdx, item.title[lang])}
-                aria-label={`${item.title[lang]} — ${photoIdx + 1}/${item.photos!.length}`}
-                className="group/thumb relative aspect-[4/3] rounded-lg overflow-hidden border border-zinc-200 hover:border-[#C5A47E] bg-zinc-900 focus:outline-none transition-all"
+                onClick={() => onOpenMedia?.(item.media!, mediaIdx, item.title[lang], item.num)}
+                aria-label={`${item.title[lang]} — ${mediaIdx + 1}/${item.media!.length}`}
+                className={`group/thumb relative aspect-[4/3] rounded-lg overflow-hidden border bg-zinc-900 focus:outline-none transition-all ${
+                  isDark
+                    ? 'border-white/15 hover:border-[#D4AF7A]'
+                    : 'border-zinc-200 hover:border-[#C5A47E]'
+                }`}
               >
                 <img
-                  src={src}
-                  alt={`${item.title[lang]} depo paketi ${photoIdx + 1}`}
+                  src={m.type === 'video' ? m.poster || '/images/birinci-kalite-video-poster.jpg' : m.src}
+                  alt={m.alt}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-500"
                 />
-                <span className="pointer-events-none absolute inset-0 bg-zinc-950/0 group-hover/thumb:bg-zinc-950/30 transition-colors flex items-center justify-center">
-                  <ZoomIn className="w-3.5 h-3.5 text-white opacity-0 group-hover/thumb:opacity-100 transition-opacity" />
-                </span>
+                {m.type === 'video' ? (
+                  <span className="pointer-events-none absolute inset-0 bg-zinc-950/35 group-hover/thumb:bg-zinc-950/20 transition-colors flex flex-col items-center justify-center gap-0.5">
+                    <span className="w-7 h-7 rounded-full bg-gold-metallic text-zinc-950 flex items-center justify-center shadow-md">
+                      <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                    </span>
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-white drop-shadow">
+                      Video
+                    </span>
+                  </span>
+                ) : (
+                  <span className="pointer-events-none absolute inset-0 bg-zinc-950/0 group-hover/thumb:bg-zinc-950/30 transition-colors flex items-center justify-center">
+                    <ZoomIn className="w-3.5 h-3.5 text-white opacity-0 group-hover/thumb:opacity-100 transition-opacity" />
+                  </span>
+                )}
               </button>
             ))}
           </div>
@@ -267,9 +361,10 @@ const AboutWorkshop: React.FC<AboutWorkshopProps> = ({ lang }) => {
   const sectionRef = useScrollReveal<HTMLElement>();
   const { ref: photoTiltRef, tiltHandlers: photoTiltHandlers } = useTiltSpotlight<HTMLDivElement>(4);
   const [lightboxState, setLightboxState] = useState<{
-    photos: string[];
+    media: PillarMediaItem[];
     index: number;
     title: string;
+    num: string;
   } | null>(null);
 
   useEffect(() => {
@@ -282,12 +377,12 @@ const AboutWorkshop: React.FC<AboutWorkshopProps> = ({ lang }) => {
         setLightboxState(null);
       } else if (e.key === 'ArrowRight') {
         setLightboxState((prev) =>
-          prev ? { ...prev, index: (prev.index + 1) % prev.photos.length } : null
+          prev ? { ...prev, index: (prev.index + 1) % prev.media.length } : null
         );
       } else if (e.key === 'ArrowLeft') {
         setLightboxState((prev) =>
           prev
-            ? { ...prev, index: (prev.index - 1 + prev.photos.length) % prev.photos.length }
+            ? { ...prev, index: (prev.index - 1 + prev.media.length) % prev.media.length }
             : null
         );
       }
@@ -391,14 +486,16 @@ const AboutWorkshop: React.FC<AboutWorkshopProps> = ({ lang }) => {
                 item={item}
                 lang={lang}
                 delay={idx + 1}
-                onOpenPhoto={(photos, index, title) => setLightboxState({ photos, index, title })}
+                onOpenMedia={(media, index, title, num) =>
+                  setLightboxState({ media, index, title, num })
+                }
               />
             ))}
           </div>
         </div>
       </div>
 
-      {/* Lightbox Modal for Pillar Real Warehouse Photos */}
+      {/* Lightbox Modal for Pillar Real Warehouse Photos & Video */}
       {lightboxState && (
         <div
           role="dialog"
@@ -409,14 +506,28 @@ const AboutWorkshop: React.FC<AboutWorkshopProps> = ({ lang }) => {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="animate-modal-in bg-[#09090B] border border-[#C5A47E]/45 rounded-xl max-w-3xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col"
+            className="animate-modal-in bg-[#09090B] border border-[#C5A47E]/45 rounded-xl max-w-3xl w-full max-h-[92vh] overflow-hidden shadow-2xl flex flex-col"
           >
             <div className="relative bg-zinc-950 flex items-center justify-center h-[58vh] min-h-[280px]">
-              <img
-                src={lightboxState.photos[lightboxState.index]}
-                alt={`${lightboxState.title} — ${lightboxState.index + 1}`}
-                className="max-h-full max-w-full object-contain"
-              />
+              {lightboxState.media[lightboxState.index].type === 'video' ? (
+                <video
+                  key={lightboxState.media[lightboxState.index].src}
+                  src={lightboxState.media[lightboxState.index].src}
+                  poster={lightboxState.media[lightboxState.index].poster}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  controls
+                  className="max-h-full max-w-full object-contain"
+                />
+              ) : (
+                <img
+                  src={lightboxState.media[lightboxState.index].src}
+                  alt={lightboxState.media[lightboxState.index].alt}
+                  className="max-h-full max-w-full object-contain"
+                />
+              )}
               <button
                 type="button"
                 onClick={() =>
@@ -424,7 +535,7 @@ const AboutWorkshop: React.FC<AboutWorkshopProps> = ({ lang }) => {
                     prev
                       ? {
                           ...prev,
-                          index: (prev.index - 1 + prev.photos.length) % prev.photos.length,
+                          index: (prev.index - 1 + prev.media.length) % prev.media.length,
                         }
                       : null
                   )
@@ -438,7 +549,7 @@ const AboutWorkshop: React.FC<AboutWorkshopProps> = ({ lang }) => {
                 type="button"
                 onClick={() =>
                   setLightboxState((prev) =>
-                    prev ? { ...prev, index: (prev.index + 1) % prev.photos.length } : null
+                    prev ? { ...prev, index: (prev.index + 1) % prev.media.length } : null
                   )
                 }
                 aria-label="Next"
@@ -456,21 +567,30 @@ const AboutWorkshop: React.FC<AboutWorkshopProps> = ({ lang }) => {
               </button>
             </div>
 
-            <div className="bg-zinc-900 px-5 py-3 flex items-center justify-center gap-2.5 flex-wrap border-t border-white/10">
-              {lightboxState.photos.map((mSrc, mIdx) => (
+            <div className="bg-zinc-900 px-5 py-3 flex items-center justify-center gap-2 flex-wrap border-t border-white/10">
+              {lightboxState.media.map((m, mIdx) => (
                 <button
-                  key={mSrc}
+                  key={m.src}
                   type="button"
                   onClick={() =>
                     setLightboxState((prev) => (prev ? { ...prev, index: mIdx } : null))
                   }
-                  className={`w-14 h-11 rounded-lg overflow-hidden border-2 transition-all ${
+                  className={`relative w-14 h-10 rounded-lg overflow-hidden border-2 transition-all ${
                     lightboxState.index === mIdx
                       ? 'border-[#D4AF7A] scale-105'
                       : 'border-white/20 opacity-60 hover:opacity-100'
                   }`}
                 >
-                  <img src={mSrc} alt="" className="w-full h-full object-cover" />
+                  <img
+                    src={m.type === 'video' ? m.poster || '/images/birinci-kalite-video-poster.jpg' : m.src}
+                    alt=""
+                    className="w-full h-full object-cover"
+                  />
+                  {m.type === 'video' && (
+                    <span className="absolute inset-0 bg-zinc-950/40 flex items-center justify-center">
+                      <Play className="w-3.5 h-3.5 text-[#E5C99B] fill-current" />
+                    </span>
+                  )}
                 </button>
               ))}
             </div>
@@ -478,7 +598,7 @@ const AboutWorkshop: React.FC<AboutWorkshopProps> = ({ lang }) => {
             <div className="px-5 py-4 text-white flex items-center justify-between gap-4 border-t border-white/10">
               <div>
                 <span className="text-[11px] font-bold text-[#D4AF7A] uppercase tracking-wider tabular-nums-editorial">
-                  03 • {lightboxState.index + 1} / {lightboxState.photos.length}
+                  {lightboxState.num} • {lightboxState.index + 1} / {lightboxState.media.length}
                 </span>
                 <h4 className="font-luxury text-lg sm:text-xl font-bold">{lightboxState.title}</h4>
               </div>

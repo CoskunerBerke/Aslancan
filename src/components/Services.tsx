@@ -448,7 +448,7 @@ const ProductTiltCard: React.FC<ProductTiltCardProps> = ({
 
             {gallery.length > 1 && product.id !== 'stok-kiloluk-havlular' && (
               <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5 bg-zinc-950/80 backdrop-blur-sm p-1 rounded-lg border border-white/15">
-                {gallery.map((thumb, tIdx) => (
+                {gallery.slice(0, 4).map((thumb, tIdx) => (
                   <button
                     key={thumb}
                     type="button"
@@ -465,6 +465,19 @@ const ProductTiltCard: React.FC<ProductTiltCardProps> = ({
                     <img src={thumb} alt="" className="w-full h-full object-cover" />
                   </button>
                 ))}
+                {gallery.length > 4 && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onOpenLightbox(4);
+                    }}
+                    className="w-7 h-7 rounded bg-zinc-900/90 border border-[#D4AF7A]/50 text-[#E5C99B] text-[10px] font-bold flex items-center justify-center hover:bg-[#D4AF7A] hover:text-zinc-950 transition-colors tabular-nums-editorial"
+                    aria-label={`+${gallery.length - 4}`}
+                  >
+                    +{gallery.length - 4}
+                  </button>
+                )}
               </div>
             )}
 
